@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="StudySphere: free study abroad tools, university directory, study groups and guides.">
+<title>StudySphere</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+/* Layout concept: editorial stack of alternating charcoal and off-white bands, one amber accent, serif headlines over a plain sans body, tools first. */
+:root{
+  --ink:#121417; --ink-2:#1A1E23; --ink-3:#242A31;
+  --paper:#F7F6F2; --paper-2:#EEECE4; --white:#FFFFFF;
+  --amber:#F59E0B; --amber-deep:#8F5400;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;font-style:normal!important}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:clip;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0}
+::placeholder{font-style:normal;opacity:.6}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:84px}
+.dark{--fg:var(--paper);--mut:#A9AEB4;--card:var(--ink-2);--card-2:var(--ink-3);--bd:rgba(247,246,242,.14);--bd-s:rgba(247,246,242,.38);--acc:var(--amber);--field:#0E1013;background:var(--ink);color:var(--fg);color-scheme:dark}
+.light{--fg:var(--ink);--mut:#565B62;--card:var(--white);--card-2:var(--paper-2);--bd:rgba(18,20,23,.15);--bd-s:rgba(18,20,23,.5);--acc:var(--amber-deep);--field:#FBFAF7;background:var(--paper);color:var(--fg);color-scheme:light}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.sec-head{display:grid;gap:14px;max-width:760px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.sec-head p{color:var(--mut);font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--bd-s);background:transparent;color:var(--fg);font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--card-2)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn.primary:hover{background:#FBB23A}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:.85rem}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink);border-bottom:1px solid rgba(247,246,242,.14)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--paper)}
+.brand img{width:38px;height:38px;border-radius:9px}
+.nav nav{min-width:0;flex:1;display:flex}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;min-width:0;flex:0 1 auto;margin-left:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a,.nav li button{display:block;padding:8px 12px;border-radius:8px;font:inherit;font-size:.92rem;font-weight:600;color:#C9CDD2;text-decoration:none;background:none;border:0;cursor:pointer}
+.nav li a:hover,.nav li button:hover{color:var(--paper);background:var(--ink-3)}
+
+/* hero */
+.hero{padding-block:76px 88px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.9rem);margin:18px 0 22px}
+.hero h1 span{color:var(--amber)}
+.hero .lede{color:var(--mut);font-size:1.15rem;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.glance{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:28px;display:grid;gap:22px}
+.glance-top{display:flex;align-items:center;gap:16px}
+.glance-top img{width:84px;height:84px;border-radius:14px}
+.glance-top strong{font-family:var(--display);font-size:1.35rem;display:block;line-height:1.15}
+.glance-top span{color:var(--mut);font-size:.9rem}
+.glance dl{margin:0;display:grid;gap:12px}
+.glance dl div{display:flex;align-items:baseline;gap:10px;font-size:.95rem}
+.glance dt{color:var(--mut)}
+.glance dd{margin:0;font-weight:800;white-space:nowrap}
+.glance .lead{flex:1;border-bottom:1px dotted var(--bd-s);min-width:12px;transform:translateY(-4px)}
+
+/* tools */
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:28px;min-width:0}
+.card h3{font-size:1.5rem;margin-bottom:6px}
+.card .sub{color:var(--mut);font-size:.95rem;margin-bottom:20px}
+.tool-tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:700;color:var(--mut)}
+input,select{width:100%;min-width:0;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--bd-s);background:var(--field);color:var(--fg);font:inherit;font-size:1rem}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--amber);flex:none;margin-top:3px}
+.result{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--card-2);border-left:5px solid var(--amber);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.result .big{font-family:var(--display);font-weight:700;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.result .lab{font-weight:800}
+.result .note{flex-basis:100%;color:var(--mut);font-size:.88rem}
+.result.warn{border-left-color:#E5484D}
+.rows{display:grid;gap:10px;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:center}
+.row .x{min-height:44px;border-radius:9px;border:1px solid var(--bd);background:transparent;color:var(--mut);font-size:1.2rem;cursor:pointer}
+.row-h{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:var(--card-2);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer}
+.checks li:hover{background:var(--card-2)}
+.checks li label{display:block;font-size:.97rem;font-weight:500;color:var(--fg);cursor:pointer}
+.checks li label small{display:block;color:var(--mut);font-size:.83rem;margin-top:2px;font-weight:400}
+.checks li.done label b{text-decoration:line-through;opacity:.55}
+.progress-line{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;color:var(--mut)}
+.scale{width:100%;border-collapse:collapse;font-size:.95rem}
+.scale th,.scale td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--bd);font-variant-numeric:tabular-nums}
+.scale th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.scale tr:first-child td:first-child{font-weight:800}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.why .card h4{font-size:1.2rem;margin-bottom:8px}
+.why .card p{color:var(--mut);font-size:.95rem}
+.span2{grid-column:1/-1}
+.note-s{color:var(--mut);font-size:.82rem;margin-top:14px}
+
+/* universities */
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:38px;padding:6px 16px;border-radius:99px;border:1px solid var(--bd-s);background:transparent;color:var(--fg);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.count{color:var(--mut);font-size:.9rem;margin-bottom:16px}
+.uni-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.uni{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--bd);align-content:start}
+.crest{width:56px;height:56px;border-radius:50% 50% 12px 12px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.82rem;letter-spacing:.02em;color:#F7F6F2;border:2px solid var(--amber);text-align:center;line-height:1;overflow:hidden}
+.uni h4{font-size:1.06rem;line-height:1.25;font-family:var(--body);font-weight:800;letter-spacing:0}
+.uni .where{color:var(--mut);font-size:.85rem;margin-top:2px}
+.uni .focus{font-size:.88rem;margin-top:8px}
+.uni{position:relative}
+.uni:hover{border-color:var(--amber)}
+.uni a::after{content:"";position:absolute;inset:0}
+.jump{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-bottom:16px}
+.jump .btn:not([href]){opacity:.45;pointer-events:none}
+.uni a{display:inline-block;margin-top:10px;font-size:.85rem;font-weight:800;color:var(--acc);text-underline-offset:3px}
+.empty{padding:40px 0;color:var(--mut);text-align:center;grid-column:1/-1}
+.more{display:flex;justify-content:center;margin-top:28px}
+
+.site-banner{background:var(--amber);color:var(--ink);text-align:center;font-weight:700;font-size:.9rem;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px max(16px,env(safe-area-inset-left,0px))}
+.site-banner a{color:var(--ink);font-weight:800;text-underline-offset:3px}
+
+/* teasers */
+.teasers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.teaser{display:flex;flex-direction:column;gap:12px;padding:32px 28px;border-radius:22px;background:linear-gradient(160deg,#1A1E23 0%,#121417 55%,#2A2112 100%);border:1px solid var(--bd);min-width:0}
+.teaser .num{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6vw,4.4rem);line-height:1;color:var(--amber)}
+.teaser h3{font-size:1.6rem}
+.teaser p{color:var(--mut)}
+.teaser .btn{margin-top:auto}
+.teaser .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.teaser .pills span{padding:6px 12px;border-radius:99px;background:var(--ink-3);font-size:.82rem;font-weight:600}
+.teaser img{width:84px;height:84px;border-radius:16px}
+.teaser .plus{color:var(--amber);font-weight:800;margin-top:-6px}
+.promise{margin-top:20px;padding:36px;border-radius:22px;background:linear-gradient(135deg,#242A31,#1A1E23 60%,#2A2112);border:1px solid var(--bd);display:grid;gap:16px}
+.promise h3{font-size:clamp(1.8rem,4vw,2.6rem)}
+.promise p{color:var(--mut);max-width:60ch}
+.back{display:inline-flex;margin-bottom:22px;font-weight:800;font-size:.9rem;color:var(--acc);text-decoration:none}
+.back:hover{text-decoration:underline}
+
+/* az list */
+.az-country{margin-top:38px}
+.az-country:first-of-type{margin-top:0}
+.az-country h3{font-size:1.6rem;display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--amber);margin-bottom:18px}
+.az-country h3 small{font-family:var(--body);font-size:.85rem;font-weight:700;color:var(--mut)}
+.az-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{display:grid;justify-items:center;text-align:center;gap:12px;padding:20px 14px;background:var(--card);border:1px solid var(--bd);border-radius:14px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--amber)}
+.logo-box{width:84px;height:84px;display:grid;place-items:center}
+.logo-box img{width:84px;height:84px;object-fit:contain;border-radius:12px;background:#fff}
+.logo-box .crest{width:84px;height:84px;font-size:1.05rem}
+.tile b{font-size:.95rem;line-height:1.3}
+.tile span{color:var(--mut);font-size:.8rem;margin-top:-6px}
+
+/* groups */
+.group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.group{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--bd)}
+.group h3{font-size:1.2rem}
+.group p{color:var(--mut);font-size:.9rem;flex:1}
+.group .btn{margin-top:6px}
+.group.official{background:var(--ink);color:var(--paper);--mut:#A9AEB4;--bd-s:rgba(247,246,242,.38);--card-2:var(--ink-3)}
+.group.official .tool-tag{color:var(--amber)}
+
+/* guides */
+.guide-list{display:grid;gap:12px;max-width:900px}
+details.guide{background:var(--card);border:1px solid var(--bd);border-radius:14px}
+details.guide summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-family:var(--display);font-weight:700;font-size:1.3rem}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::after{content:"+";font-family:var(--body);font-size:1.6rem;color:var(--amber);flex:none;line-height:1}
+details.guide[open] summary::after{content:"\2212"}
+.guide-body{padding:0 24px 24px;display:grid;gap:12px;color:var(--mut);max-width:70ch}
+.guide-body h4{font-family:var(--body);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-top:6px}
+.guide-body ul,.guide-body ol{margin:0;padding-left:1.25rem;display:grid;gap:6px}
+.guide-body strong{color:var(--fg)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px}
+.contact-grid .card{display:grid;gap:12px;align-content:start}
+.contact-grid .val{font-family:var(--display);font-size:1.45rem;font-weight:700;overflow-wrap:anywhere;user-select:all}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* team */
+.team-grid{display:flex;flex-wrap:wrap;gap:56px;justify-content:center}
+.member{width:min(260px,100%);text-align:center;display:grid;gap:16px;justify-items:center}
+.member img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:9999px 9999px 12px 12px;border:4px solid var(--amber);background:var(--ink-3)}
+.member h3{font-size:1.5rem}
+.member span{color:var(--amber);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+
+footer{background:#0C0E10;color:#A9AEB4;border-top:1px solid rgba(247,246,242,.12);padding-block:34px}
+footer .wrap{display:grid;gap:36px}
+.f-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px}
+.f-top h4{font-family:var(--body);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.f-top ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-top a{color:#C9CDD2;text-decoration:none;font-size:.95rem;overflow-wrap:anywhere}
+.f-top a:hover{color:var(--paper);text-decoration:underline}
+.f-top a.brand{color:var(--paper);font-size:1.1rem}
+.f-top p{font-size:.92rem;margin-top:12px;max-width:34ch}
+.f-bottom{border-top:1px solid rgba(247,246,242,.12);padding-top:22px;display:grid;gap:10px;font-size:.88rem}
+footer .brand{font-size:1.1rem}
+footer strong{color:var(--paper);font-weight:800}
+
+/* consultant */
+.launcher{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 20px 8px 10px;border-radius:99px;background:var(--amber);color:var(--ink);border:0;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.launcher img{width:36px;height:36px;border-radius:50%;background:#fff}
+.chat{position:fixed;z-index:80;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px)));display:flex;flex-direction:column;background:var(--ink-2);color:var(--paper);border:1px solid rgba(247,246,242,.22);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;color-scheme:dark}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);border-bottom:1px solid rgba(247,246,242,.14)}
+.chat-head img{width:38px;height:38px;border-radius:9px}
+.chat-head strong{display:block;font-family:var(--display);font-size:1.1rem;line-height:1.1}
+.chat-head small{color:#A9AEB4;font-size:.78rem}
+.chat-head button{margin-left:auto;width:38px;height:38px;border-radius:9px;border:1px solid rgba(247,246,242,.25);background:transparent;color:var(--paper);font-size:1.2rem;cursor:pointer}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:.93rem;line-height:1.5;display:grid;gap:8px;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:var(--ink-3);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--amber);color:var(--ink);font-weight:600;border-bottom-right-radius:4px}
+.msg a{color:var(--amber);font-weight:800}
+.typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#A9AEB4;animation:dot 1.1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.quick button{min-height:32px;padding:4px 12px;border-radius:99px;border:1px solid rgba(247,246,242,.3);background:transparent;color:var(--paper);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.quick button:hover{background:var(--ink-3)}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(247,246,242,.14);background:var(--ink)}
+.chat-form input{flex:1;background:var(--field);border-color:rgba(247,246,242,.3);color:var(--paper)}
+.chat-form button{min-width:70px;border:0;border-radius:9px;background:var(--amber);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.chat-form button:disabled,.chat-form input:disabled{opacity:.5;cursor:not-allowed}
+
+@media (max-width:980px){
+  .az-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .teasers{grid-template-columns:minmax(0,1fr)}
+  .f-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-top>div:first-child{grid-column:1/-1}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .tool-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .uni-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .band{padding-block:60px}
+  .hero{padding-block:48px 60px}
+  .nav .wrap{gap:8px}
+  .card{padding:20px}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr) 64px 56px 40px}
+  .uni-grid,.group-grid,.filters{grid-template-columns:minmax(0,1fr)}
+  .az-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .launcher span{display:none}
+  .launcher{padding:8px}
+  .chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}
+  .glance{padding:20px}
+}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;padding:0;border-radius:10px;border:1px solid rgba(247,246,242,.3);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:22px;height:2px;border-radius:2px;background:var(--paper);transition:transform .2s,opacity .2s}
+@media (max-width:760px){
+  .menu-btn{display:flex}
+  .nav .wrap{position:relative}
+  .nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex:none;background:var(--ink);border-bottom:1px solid rgba(247,246,242,.14);padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));box-shadow:0 18px 30px rgba(0,0,0,.4)}
+  .nav.open nav{display:block}
+  .nav ul{flex-direction:column;overflow:visible;margin:0;gap:2px}
+  .nav li a,.nav li button{width:100%;text-align:left;padding:14px 12px;font-size:1rem}
+  .nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .menu-btn span:nth-child(2){opacity:0}
+  .nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="site-banner" id="site-banner" hidden>Official website: <a href="https://studysphere-pk.vercel.app" target="_blank" rel="noopener">studysphere-pk.vercel.app</a> → open it and share that link</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="StudySphere home"><img src="img/logo.jpg" alt="StudySphere logo"><span>StudySphere</span></a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Main" id="site-nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#universities">Universities</a></li>
+        <li><button type="button" data-open-chat>Consultant</button></li>
+        <li><a href="#groups">Groups</a></li>
+        <li><a href="#guides">Guides</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article id="home" class="hero dark">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Study abroad portal</p>
+      <h1>Study abroad with <span>clarity</span>, tools, and guidance.</h1>
+      <p class="lede">Convert your grades the German way, check your ECTS, plan your blocked account and visa documents, browse universities worldwide and join the community that is already doing it.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#tools">Open the tools</a>
+        <a class="btn" href="#universities">Find universities</a>
+        <a class="btn" href="#groups">Join study groups</a>
+        <button class="btn" type="button" data-open-chat>Ask the Consultant</button>
+      </div>
+    </div>
+    <aside class="glance" aria-label="Germany at a glance">
+      <div class="glance-top">
+        <img src="img/logo.jpg" alt="">
+        <div><strong>Germany at a glance</strong><span>Numbers students ask about most</span></div>
+      </div>
+      <dl>
+        <div><dt>Best German grade</dt><i class="lead"></i><dd>1.0</dd></div>
+        <div><dt>Lowest passing grade</dt><i class="lead"></i><dd>4.0</dd></div>
+        <div><dt>Blocked account, 2026</dt><i class="lead"></i><dd>€11,904 / year</dd></div>
+        <div><dt>Monthly release</dt><i class="lead"></i><dd>€992</dd></div>
+        <div><dt>Typical Master's</dt><i class="lead"></i><dd>120 ECTS</dd></div>
+      </dl>
+    </aside>
+  </div>
+</article>
+
+<article id="tools" class="band light">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Tools and grade calculators</p>
+      <h2>Free tools built around real transcripts.</h2>
+      <p>Every formula is shown on the page. Nothing you type leaves your browser.</p>
+    </div>
+
+    <div class="tool-grid">
+      <section class="card" aria-labelledby="t-master">
+        <span class="tool-tag">Modified Bavarian Formula</span>
+        <h3 id="t-master">Master's Grade Calculator</h3>
+        <p class="sub">Convert your final degree grade or CGPA into the German scale.</p>
+        <div class="form">
+          <label class="full">Grading scale
+            <select id="m-scale"></select>
+          </label>
+          <label>Highest possible grade<input id="m-max" type="number" step="any" inputmode="decimal" value="4"></label>
+          <label>Lowest passing grade<input id="m-min" type="number" step="any" inputmode="decimal" value="2"></label>
+          <label class="full">Your grade<input id="m-d" type="number" step="any" inputmode="decimal" value="3.4"></label>
+        </div>
+        <div class="result" id="m-res" aria-live="polite"></div>
+        <p class="note-s">German grade = 1 + 3 × (Max − Yours) ÷ (Max − Min pass). Universities may round or cut at one decimal.</p>
+      </section>
+
+      <section class="card" aria-labelledby="t-bach">
+        <span class="tool-tag">Semester or course marks</span>
+        <h3 id="t-bach">Bachelor's Grade Calculator</h3>
+        <p class="sub">Enter courses with credits. We weight them, then convert to the German scale.</p>
+        <div class="form">
+          <label class="full">Grading scale
+            <select id="b-scale"></select>
+          </label>
+          <label>Highest possible grade<input id="b-max" type="number" step="any" inputmode="decimal" value="4"></label>
+          <label>Lowest passing grade<input id="b-min" type="number" step="any" inputmode="decimal" value="2"></label>
+        </div>
+        <div class="rows" id="b-rows" style="margin-top:16px"></div>
+        <div style="margin-top:12px"><button class="btn sm" type="button" id="b-add">Add course</button></div>
+        <div class="result" id="b-res" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-ects">
+        <span class="tool-tag">Credit conversion</span>
+        <h3 id="t-ects">ECTS Calculator</h3>
+        <p class="sub">Turn your local credits into ECTS and compare with what programs ask for.</p>
+        <div class="form">
+          <label class="full">Credit system
+            <select id="e-sys">
+              <option value="2">US / HEC Pakistan credit hours (1 credit ≈ 2 ECTS)</option>
+              <option value="0.5">UK credits (1 credit ≈ 0.5 ECTS)</option>
+              <option value="0.0333333">Workload hours (30 hours = 1 ECTS)</option>
+              <option value="custom">Custom factor</option>
+            </select>
+          </label>
+          <label>Total credits or hours<input id="e-amt" type="number" step="any" inputmode="decimal" value="132"></label>
+          <label>Factor (ECTS per unit)<input id="e-fac" type="number" step="any" inputmode="decimal" value="2" disabled></label>
+          <label class="full">Compare with
+            <select id="e-target">
+              <option value="180">180 ECTS (3-year Bachelor)</option>
+              <option value="210">210 ECTS (3.5-year Bachelor)</option>
+              <option value="240">240 ECTS (4-year Bachelor)</option>
+              <option value="120">120 ECTS (Master's)</option>
+            </select>
+          </label>
+        </div>
+        <div class="result" id="e-res" aria-live="polite"></div>
+        <div class="bar" aria-hidden="true"><i id="e-bar"></i></div>
+        <p class="note-s">The conversion factor is an estimate. The admitting university decides what it recognises.</p>
+      </section>
+
+      <section class="card" aria-labelledby="t-exp">
+        <span class="tool-tag">Blocked account and health insurance</span>
+        <h3 id="t-exp">Expatrio Setup</h3>
+        <p class="sub">Tick each step as you finish it. Your progress is kept in this browser.</p>
+        <div class="progress-line"><span id="exp-count"></span><span>Required: €11,904 for 12 months</span></div>
+        <div class="bar" aria-hidden="true"><i id="exp-bar"></i></div>
+        <ul class="checks" id="exp-list" style="margin-top:14px"></ul>
+        <p class="note-s">Expatrio is one recognised provider. Compare it with others, and confirm the amount your embassy asks for.</p>
+      </section>
+
+      <section class="card span2" aria-labelledby="t-csp">
+        <span class="tool-tag">Student visa</span>
+        <h3 id="t-csp">CSP Document Checklist</h3>
+        <p class="sub">Documents most German student visa applications ask for. Your embassy's list is the final word.</p>
+        <div class="progress-line"><span id="csp-count"></span><span>Bring originals and copies</span></div>
+        <div class="bar" aria-hidden="true"><i id="csp-bar"></i></div>
+        <ul class="checks" id="csp-list" style="margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="t-scale">
+        <span class="tool-tag">Reference</span>
+        <h3 id="t-scale">The German Scale</h3>
+        <p class="sub">Lower is better. 1.0 is the best grade, 4.0 is the lowest pass.</p>
+        <div style="overflow-x:auto">
+        <table class="scale">
+          <thead><tr><th>Grade</th><th>German</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>1.0 – 1.5</td><td>Sehr gut</td><td>Very good</td></tr>
+            <tr><td>1.6 – 2.5</td><td>Gut</td><td>Good</td></tr>
+            <tr><td>2.6 – 3.5</td><td>Befriedigend</td><td>Satisfactory</td></tr>
+            <tr><td>3.6 – 4.0</td><td>Ausreichend</td><td>Sufficient</td></tr>
+            <tr><td>Above 4.0</td><td>Nicht bestanden</td><td>Fail</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="t-why">
+        <span class="tool-tag">Why StudySphere</span>
+        <h3 id="t-why">Built to be trusted.</h3>
+        <p class="sub" style="margin-bottom:0">Three promises we keep for every tool on this page.</p>
+        <div style="display:grid;gap:16px;margin-top:20px">
+          <div><h4 style="font-size:1.1rem">Transparent formulas</h4><p class="sub" style="margin:4px 0 0">You see how every number is calculated.</p></div>
+          <div><h4 style="font-size:1.1rem">Free and private</h4><p class="sub" style="margin:4px 0 0">No sign-up. Your marks stay on your device.</p></div>
+          <div><h4 style="font-size:1.1rem">Made for real transcripts</h4><p class="sub" style="margin:4px 0 0">Custom scales, credit weights and pass marks.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<article id="universities" class="band dark">
+  <div class="wrap">
+    <a class="back" href="#home">← Back to home</a>
+    <div class="sec-head">
+      <p class="eyebrow">Worldwide universities</p>
+      <h2>Search the directory.</h2>
+      <p>Germany first, then Europe, North America, Asia and Oceania. Always confirm programs, fees and deadlines on the official site.</p>
+    </div>
+    <div class="jump">
+      <label>Jump straight to a university<select id="u-jump"><option value="">Choose a university…</option></select></label>
+      <a class="btn primary" id="u-go" target="_blank" rel="noopener">Open website</a>
+    </div>
+    <div class="filters">
+      <label>Search by name, city or subject<input id="u-q" type="search" placeholder="e.g. Munich, engineering, Stanford"></label>
+      <label>Country<select id="u-country"><option value="">All countries</option></select></label>
+    </div>
+    <div class="chips" id="u-chips" role="group" aria-label="Region"></div>
+    <p class="count" id="u-count" aria-live="polite"></p>
+    <div class="uni-grid" id="u-grid"></div>
+    <div class="more"><button class="btn" id="u-more" type="button">Show more</button></div>
+  </div>
+</article>
+
+<article id="university-list" class="band light" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Universities by name</p>
+      <h2>Every university and its logo.</h2>
+      <p>Listed A to Z inside each country. Tap a university to open its official website.</p>
+    </div>
+    <div id="az"></div>
+  </div>
+</article>
+
+<article id="groups" class="band light">
+  <div class="wrap">
+    <a class="back" href="#home">← Back to home</a>
+    <div class="sec-head">
+      <p class="eyebrow">Study groups and WhatsApp community</p>
+      <h2>Ask people who just did it.</h2>
+      <p>Pick the group that matches your stage. Be kind, stay on topic and never share passports or bank details.</p>
+    </div>
+    <div class="group-grid" id="g-grid"></div>
+  </div>
+</article>
+
+<article id="guides" class="band dark">
+  <div class="wrap">
+    <a class="back" href="#home">← Back to home</a>
+    <div class="sec-head">
+      <p class="eyebrow">Admission and visa guides</p>
+      <h2>From first application to first lecture.</h2>
+      <p>Open a guide to read it in place. Rules change, so check each official source before you pay or submit.</p>
+    </div>
+    <div class="guide-list">
+      <details class="guide" open>
+        <summary>How to apply to a German university</summary>
+        <div class="guide-body">
+          <p>Applications go either through <strong>uni-assist</strong> or directly to the university. The program page tells you which.</p>
+          <h4>Steps</h4>
+          <ol>
+            <li>Shortlist programs and note language, grade and subject requirements.</li>
+            <li>Check your degree is recognised. The DAAD admission database and anabin help here.</li>
+            <li>Convert your grade with the calculators above if the program asks for a German grade.</li>
+            <li>Prepare certified copies, transcripts, a CV, a motivation letter and a language certificate.</li>
+            <li>Apply before the deadline. Winter semester deadlines often fall between May and mid-July, and some competitive Master's close earlier.</li>
+          </ol>
+          <p>Applicants with only an HSSC or FSc are often directed to a Studienkolleg first. Check this before you plan.</p>
+        </div>
+      </details>
+      <details class="guide">
+        <summary>Writing a strong SOP or motivation letter</summary>
+        <div class="guide-body">
+          <p>Keep it to one page. Commissions read hundreds, so be specific.</p>
+          <ul>
+            <li><strong>Paragraph 1:</strong> the exact program and the problem you want to work on.</li>
+            <li><strong>Paragraph 2:</strong> your background, with one project, thesis or job that proves it.</li>
+            <li><strong>Paragraph 3:</strong> why this university and which modules or labs fit you.</li>
+            <li><strong>Paragraph 4:</strong> your plan after graduating.</li>
+          </ul>
+          <p>Write a new letter for every program. Skip long quotes and general praise of Germany.</p>
+        </div>
+      </details>
+      <details class="guide">
+        <summary>Blocked account (Sperrkonto) explained</summary>
+        <div class="guide-body">
+          <p>A blocked account proves you can pay for living costs. In 2026 the usual amount is <strong>€11,904</strong> for 12 months, which is <strong>€992 per month</strong>.</p>
+          <ul>
+            <li>You deposit the full amount before the visa appointment.</li>
+            <li>The provider issues a confirmation letter that you submit with your visa application.</li>
+            <li>After you arrive and register, you can withdraw one monthly instalment.</li>
+          </ul>
+          <p>Use the Expatrio Setup checklist in Tools. Your embassy may ask for a different amount in some cases, so confirm it first.</p>
+        </div>
+      </details>
+      <details class="guide">
+        <summary>Finding accommodation</summary>
+        <div class="guide-body">
+          <p>Student housing is scarce in big cities. Start the search the day you get your admission.</p>
+          <ul>
+            <li>Apply to the local <strong>Studierendenwerk</strong> dorms. Waiting lists are long.</li>
+            <li>Search shared flats (WGs) on WG-Gesucht and university notice boards.</li>
+            <li>Book a hostel or short stay for the first two to four weeks.</li>
+            <li>Never pay a deposit before you have a signed contract and have verified the landlord. Many scams target new students.</li>
+          </ul>
+          <p>After moving in, register your address (Anmeldung) at the local registration office within 14 days. You need it for your bank account and residence permit.</p>
+        </div>
+      </details>
+      <details class="guide">
+        <summary>Student visa steps</summary>
+        <div class="guide-body">
+          <ol>
+            <li>Receive your admission letter (Zulassungsbescheid).</li>
+            <li>Open and fund the blocked account, and arrange health insurance.</li>
+            <li>Collect your documents with the CSP checklist in Tools.</li>
+            <li>Book the visa appointment with the German mission that covers your city. Slots can be weeks away, so book early.</li>
+            <li>Attend the appointment with originals and copies, and pay the visa fee.</li>
+            <li>Wait for the decision, then travel and register your address.</li>
+          </ol>
+          <p>Processing times vary a lot. Check the embassy website for current instructions.</p>
+        </div>
+      </details>
+      <details class="guide">
+        <summary>Health insurance, work and costs</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Insurance:</strong> degree students under 30 usually join a public insurer for roughly €120–130 per month.</li>
+            <li><strong>Tuition:</strong> many public universities charge none, but some states and programs charge non-EU students. Baden-Württemberg charges €1,500 per semester, for example.</li>
+            <li><strong>Semester contribution:</strong> most universities charge a fee that often includes a public transport ticket.</li>
+            <li><strong>Work:</strong> non-EU students may generally work 140 full days or 280 half days per year. Confirm with your local immigration office.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<article id="teasers" class="band dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Explore StudySphere</p>
+      <h2>More than calculators.</h2>
+      <p>Universities, groups and guides each have their own page. Open the one you need.</p>
+    </div>
+    <div class="teasers">
+      <div class="teaser"><span class="num" id="tz-count"></span><h3>Universities worldwide</h3><p>Search by name, country or subject, and open any official website in one tap.</p><a class="btn primary" href="#universities">Browse universities →</a></div>
+      <div class="teaser"><img src="img/logo.jpg" alt=""><h3>7 groups</h3><span class="plus">+ official channel</span><div class="pills" id="tz-pills"></div><a class="btn primary" href="#groups">All groups →</a></div>
+      <div class="teaser"><span class="num">6</span><h3>Admission and visa guides</h3><p>Applications, SOPs, blocked account, accommodation and visa steps, written to read in place.</p><a class="btn primary" href="#guides">Read the guides →</a></div>
+    </div>
+    <div class="promise">
+      <h3>Free for every student. Always.</h3>
+      <p>No ads, no sign-up. If StudySphere helped you, share it with a friend or invite them to the community.</p>
+      <div class="cta-row" style="margin-top:0"><a class="btn primary" href="#groups">Join the community</a><button class="btn" type="button" data-open-chat>Ask the Consultant</button></div>
+    </div>
+  </div>
+</article>
+
+<article id="contact" class="band light">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Contact and support</p>
+      <h2>Talk to a person.</h2>
+      <p>Message us on WhatsApp for the quickest reply, or send an email with your question and your target program.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card">
+        <span class="tool-tag">WhatsApp</span>
+        <p class="val" id="c-phone">+92 312 4658904</p>
+        <div class="contact-actions">
+          <a class="btn primary" href="https://wa.me/923124658904" target="_blank" rel="noopener">Open WhatsApp</a>
+          <button class="btn" type="button" data-copy="c-phone">Copy number</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tool-tag">Email</span>
+        <p class="val" id="c-mail">niroffgaming0001@gmail.com</p>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:niroffgaming0001@gmail.com">Write an email</a>
+          <button class="btn" type="button" data-copy="c-mail">Copy address</button>
+        </div>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <span class="tool-tag">Share StudySphere</span>
+        <p class="val" id="c-link"></p>
+        <div class="contact-actions">
+          <a class="btn primary" id="c-share" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <button class="btn" type="button" data-copy="c-link">Copy link</button>
+        </div>
+      </div>
+    </div>
+    <p class="note-s" id="copy-note" aria-live="polite" style="margin-top:18px"></p>
+  </div>
+</article>
+
+<article id="team" class="band dark">
+  <div class="wrap">
+    <div class="sec-head" style="margin-inline:auto;text-align:center">
+      <p class="eyebrow">Community admins</p>
+      <h2>The people behind the groups.</h2>
+    </div>
+    <div class="team-grid">
+      <div class="member"><img src="img/anaya.jpg" alt="Dr. Anaya, Community Admin"><h3>Dr. Anaya</h3><span>Community Admin</span></div>
+      <div class="member"><img src="img/ali.jpg" alt="M Haider Ali, Community Admin"><h3>M Haider Ali</h3><span>Community Admin</span></div>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a class="brand" href="#home"><img src="img/logo.jpg" alt="" style="width:32px;height:32px"><span>StudySphere</span></a>
+        <p>Free tools and guides for students applying abroad: grades, credits, visa and finances in one place.</p>
+      </div>
+      <div><h4>Tools</h4><ul>
+        <li><a href="#tools">Master's Grade Calculator</a></li>
+        <li><a href="#tools">Bachelor's Grade Calculator</a></li>
+        <li><a href="#tools">ECTS Calculator</a></li>
+        <li><a href="#tools">Expatrio Setup</a></li>
+        <li><a href="#tools">CSP Document Checklist</a></li>
+      </ul></div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#universities">All universities</a></li>
+        <li><a href="#tools">All tools</a></li>
+        <li><a href="#guides">Guides</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="mailto:niroffgaming0001@gmail.com">niroffgaming0001@gmail.com</a></li>
+        <li><a href="https://wa.me/923124658904" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="#contact">Contact details</a></li>
+      </ul></div>
+      <div><h4>Community</h4><ul>
+        <li><a href="#groups">All groups</a></li>
+        <li><a href="https://chat.whatsapp.com/Bmd0crrtBxIIRO2NbyiaTl" target="_blank" rel="noopener">WhatsApp channel</a></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom">
+      <p>Estimates are non-binding. Not affiliated with any university, Expatrio or the German missions. Always confirm with the official source.</p>
+      <p>© 2026 StudySphere · Developed by <strong>ALI</strong></p>
+    </div>
+  </div>
+</footer>
+
+<button class="launcher" type="button" data-open-chat id="launcher" aria-label="Open the Consultant"><img src="img/logo.jpg" alt=""><span>Consultant</span></button>
+
+<section class="chat" id="chat" role="dialog" aria-label="StudySphere Consultant" hidden>
+  <div class="chat-head">
+    <img src="img/logo.jpg" alt="">
+    <div><strong>Ali</strong><small>StudySphere Consultant</small></div>
+    <button type="button" id="chat-close" aria-label="Close the Consultant">×</button>
+  </div>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <input id="chat-in" type="text" placeholder="Ask me anything…" aria-label="Your question">
+    <button type="submit" id="chat-send">Send</button>
+  </form>
+</section>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var WA='https://wa.me/923124658904';
+
+/* ---------- grade helpers ---------- */
+var SCALES={g4:{l:'4.0 GPA, pass 2.0',max:4,min:2},g4b:{l:'4.0 GPA, pass 1.0',max:4,min:1},p50:{l:'Percentage, pass 50',max:100,min:50},p40:{l:'Percentage, pass 40',max:100,min:40},custom:{l:'Custom scale'}};
+function fillScale(sel){Object.keys(SCALES).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=SCALES[k].l;sel.appendChild(o)})}
+function bav(max,min,d){return 1+3*(max-d)/(max-min)}
+function label(g){if(g<=1.5)return 'Sehr gut (very good)';if(g<=2.5)return 'Gut (good)';if(g<=3.5)return 'Befriedigend (satisfactory)';if(g<=4.0)return 'Ausreichend (sufficient)';return 'Nicht bestanden (fail)'}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+function showGrade(box,max,min,d){
+  box.classList.remove('warn');
+  if(!isFinite(max)||!isFinite(min)||!isFinite(d)||max<=min){box.classList.add('warn');box.innerHTML='<span class="lab">Highest grade must be above the lowest passing grade.</span>';return}
+  if(d>max){box.classList.add('warn');box.innerHTML='<span class="lab">Your grade is above the highest possible grade.</span>';return}
+  if(d<min){box.classList.add('warn');box.innerHTML='<span class="lab">Your grade is below the passing grade.</span>';return}
+  var g=bav(max,min,d);
+  box.innerHTML='<span class="big">'+fmt(g,2)+'</span><span class="lab">'+label(Math.floor(g*10)/10)+'</span><span class="note">Cut to one decimal: '+(Math.floor(g*10+1e-9)/10).toFixed(1)+'. Rounded: '+fmt(g,1)+'.</span>';
+}
+function scaleBinding(sel,maxEl,minEl,cb){
+  fillScale(sel);
+  sel.addEventListener('change',function(){var s=SCALES[sel.value];if(s.max!==undefined){maxEl.value=s.max;minEl.value=s.min}cb()});
+  [maxEl,minEl].forEach(function(el){el.addEventListener('input',function(){var m=+maxEl.value,n=+minEl.value,hit='custom';Object.keys(SCALES).forEach(function(k){if(SCALES[k].max===m&&SCALES[k].min===n&&hit==='custom')hit=k});sel.value=hit;cb()})});
+}
+
+/* Master's */
+(function(){
+  var sel=$('#m-scale'),mx=$('#m-max'),mn=$('#m-min'),d=$('#m-d'),res=$('#m-res');
+  function run(){showGrade(res,parseFloat(mx.value),parseFloat(mn.value),parseFloat(d.value))}
+  scaleBinding(sel,mx,mn,run);sel.value='g4';d.addEventListener('input',run);run();
+})();
+
+/* Bachelor's */
+(function(){
+  var sel=$('#b-scale'),mx=$('#b-max'),mn=$('#b-min'),rows=$('#b-rows'),res=$('#b-res');
+  function addRow(n,m,c,head){
+    var r=document.createElement('div');r.className='row';
+    r.innerHTML='<input type="text" aria-label="Course name" placeholder="Course"><input type="number" step="any" inputmode="decimal" aria-label="Mark" placeholder="Mark"><input type="number" step="any" inputmode="decimal" aria-label="Credits" placeholder="Cr."><button class="x" type="button" aria-label="Remove course">×</button>';
+    var i=r.querySelectorAll('input');i[0].value=n||'';i[1].value=m===undefined?'':m;i[2].value=c===undefined?'':c;
+    r.addEventListener('input',run);r.querySelector('.x').addEventListener('click',function(){r.remove();run()});
+    rows.appendChild(r);
+  }
+  function run(){
+    var sw=0,sc=0,list=rows.querySelectorAll('.row:not(.row-h)');
+    list.forEach(function(r){var i=r.querySelectorAll('input'),m=parseFloat(i[1].value),c=parseFloat(i[2].value);if(isFinite(m)&&isFinite(c)&&c>0){sw+=m*c;sc+=c}});
+    if(!sc){res.classList.add('warn');res.innerHTML='<span class="lab">Add at least one course with a mark and credits.</span>';return}
+    var avg=sw/sc;showGrade(res,parseFloat(mx.value),parseFloat(mn.value),avg);
+    if(!res.classList.contains('warn'))res.querySelector('.note').insertAdjacentHTML('afterbegin','Weighted average '+fmt(avg,2)+' over '+sc+' credits. ');
+  }
+  var hd=document.createElement('div');hd.className='row row-h';hd.innerHTML='<span>Course</span><span>Mark</span><span>Credits</span><span></span>';rows.appendChild(hd);
+  [['Calculus',3.5,3],['Programming',3.7,4],['Physics',3.2,3],['Technical writing',3.8,2],['Data structures',3.4,3]].forEach(function(x){addRow(x[0],x[1],x[2])});
+  $('#b-add').addEventListener('click',function(){addRow('','','');rows.lastChild.querySelector('input').focus()});
+  scaleBinding(sel,mx,mn,run);sel.value='g4';run();
+})();
+
+/* ECTS */
+(function(){
+  var sys=$('#e-sys'),amt=$('#e-amt'),fac=$('#e-fac'),tg=$('#e-target'),res=$('#e-res'),bar=$('#e-bar');
+  function run(){
+    var custom=sys.value==='custom';fac.disabled=!custom;
+    var f=custom?parseFloat(fac.value):parseFloat(sys.value);if(!custom)fac.value=fmt(f,2).replace(/\.00$/,'');
+    var a=parseFloat(amt.value),t=parseFloat(tg.value);
+    if(!isFinite(a)||!isFinite(f)||a<0){res.classList.add('warn');res.innerHTML='<span class="lab">Enter your credits and a valid factor.</span>';bar.style.width='0';return}
+    res.classList.remove('warn');var e=a*f,diff=t-e;
+    res.innerHTML='<span class="big">'+fmt(e,1)+'</span><span class="lab">ECTS</span><span class="note">'+(diff<=0?'You reach the '+t+' ECTS mark with '+fmt(-diff,1)+' to spare.':'You are '+fmt(diff,1)+' ECTS short of '+t+'.')+'</span>';
+    bar.style.width=Math.min(100,e/t*100)+'%';
+  }
+  [sys,amt,fac,tg].forEach(function(el){el.addEventListener('input',run);el.addEventListener('change',run)});run();
+})();
+
+/* checklists */
+function checklist(listId,countId,barId,key,items){
+  var ul=$(listId),cnt=$(countId),bar=$(barId),state={};
+  try{state=JSON.parse(localStorage.getItem('ss-'+key)||'{}')||{}}catch(e){state={}}
+  items.forEach(function(it,i){
+    var li=document.createElement('li'),id=key+'-'+i;
+    li.innerHTML='<input type="checkbox" id="'+id+'"><label for="'+id+'"><b>'+it[0]+'</b><small>'+it[1]+'</small></label>';
+    var cb=li.querySelector('input');cb.checked=!!state[i];li.classList.toggle('done',cb.checked);
+    cb.addEventListener('change',function(){state[i]=cb.checked;li.classList.toggle('done',cb.checked);try{localStorage.setItem('ss-'+key,JSON.stringify(state))}catch(e){}upd()});
+    ul.appendChild(li);
+  });
+  function upd(){var n=items.filter(function(_,i){return state[i]}).length;cnt.textContent=n+' of '+items.length+' done';bar.style.width=(n/items.length*100)+'%'}
+  upd();
+}
+checklist('#exp-list','#exp-count','#exp-bar','exp',[
+  ['Get your admission or application ready','Most providers let you start early, but your visa appointment needs the confirmation.'],
+  ['Create your Expatrio account','Choose the blocked account, and add health insurance if you want a bundle.'],
+  ['Verify your identity','Upload a clear scan of your passport and complete the identity check.'],
+  ['Transfer €11,904 (12 × €992)','Send the exact amount with the payment reference shown in your account.'],
+  ['Download the blocked account confirmation','It arrives once the funds are received. Print it for the visa file.'],
+  ['Arrange health insurance for the visa','Keep the insurance confirmation letter with your documents.'],
+  ['After arrival: activate the account','Register your address, then link your German details to receive €992 monthly.']
+]);
+checklist('#csp-list','#csp-count','#csp-bar','csp',[
+  ['Valid passport','With at least two blank pages and a copy of the photo page.'],
+  ['Visa application form','Completed online, printed and signed.'],
+  ['Biometric photos','Recent, passport size, as per embassy specification.'],
+  ['Admission letter','Zulassungsbescheid or the conditional admission.'],
+  ['Blocked account confirmation','Showing the required amount for 12 months.'],
+  ['Health insurance proof','Valid from the date you enter Germany.'],
+  ['Academic documents','Degrees, transcripts and certificates, with copies and translations.'],
+  ['Language certificate','IELTS, TOEFL, TestDaF, Goethe or what your program asks.'],
+  ['CV and motivation letter','Signed and consistent with your application.'],
+  ['Visa fee and appointment confirmation','Keep the payment receipt and the booking page.'],
+  ['Accommodation proof','A contract, dorm offer or booking if you already have one.'],
+  ['Passport copies and photocopies set','Make one extra set of everything.']
+]);
+
+/* copy */
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy')),note=$('#copy-note'),txt=el.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);note.textContent='Selected. Press copy on your device.'}
+    try{navigator.clipboard.writeText(txt).then(function(){note.textContent='Copied: '+txt},sel)}catch(e){sel()}
+  });
+});
+
+/* ---------- universities ---------- */
+var U=[
+['Technical University of Munich','TUM','Munich','Germany','Germany','Engineering, informatics, natural sciences','tum.de'],
+['Ludwig Maximilian University','LMU','Munich','Germany','Germany','Humanities, law, medicine, sciences','lmu.de'],
+['Heidelberg University','HD','Heidelberg','Germany','Germany','Medicine, life sciences, humanities','uni-heidelberg.de'],
+['Humboldt University of Berlin','HU','Berlin','Germany','Germany','Social sciences, humanities, sciences','hu-berlin.de'],
+['Free University of Berlin','FUB','Berlin','Germany','Germany','Political science, humanities, veterinary','fu-berlin.de'],
+['Technical University of Berlin','TUB','Berlin','Germany','Germany','Engineering, computing, planning','tu-berlin.de'],
+['RWTH Aachen University','RWTH','Aachen','Germany','Germany','Mechanical, electrical, computer engineering','rwth-aachen.de'],
+['Karlsruhe Institute of Technology','KIT','Karlsruhe','Germany','Germany','Engineering, informatics, natural sciences','kit.edu'],
+['University of Freiburg','UFR','Freiburg','Germany','Germany','Environment, medicine, humanities','uni-freiburg.de'],
+['University of Stuttgart','UST','Stuttgart','Germany','Germany','Engineering, aerospace, simulation','uni-stuttgart.de'],
+['University of Bonn','UBN','Bonn','Germany','Germany','Mathematics, economics, natural sciences','uni-bonn.de'],
+['University of Hamburg','UHH','Hamburg','Germany','Germany','Climate science, law, economics','uni-hamburg.de'],
+['University of Göttingen','UGÖ','Göttingen','Germany','Germany','Natural sciences, agriculture, humanities','uni-goettingen.de'],
+['University of Mannheim','UMA','Mannheim','Germany','Germany','Business, economics, social sciences','uni-mannheim.de'],
+['TU Dresden','TUD','Dresden','Germany','Germany','Engineering, computer science, medicine','tu-dresden.de'],
+['University of Cologne','UZK','Cologne','Germany','Germany','Economics, law, social sciences','uni-koeln.de'],
+['University of Tübingen','UTÜ','Tübingen','Germany','Germany','Machine learning, medicine, humanities','uni-tuebingen.de'],
+['Goethe University Frankfurt','GUF','Frankfurt','Germany','Germany','Finance, law, natural sciences','uni-frankfurt.de'],
+['University of Münster','WWU','Münster','Germany','Germany','Law, natural sciences, theology','uni-muenster.de'],
+['TU Darmstadt','TDA','Darmstadt','Germany','Germany','Engineering, computer science, security','tu-darmstadt.de'],
+['Leipzig University','ULE','Leipzig','Germany','Germany','Humanities, life sciences, law','uni-leipzig.de'],
+['University of Konstanz','UKN','Konstanz','Germany','Germany','Social sciences, biology, politics','uni-konstanz.de'],
+['University of Bremen','UBR','Bremen','Germany','Germany','Marine science, logistics, space','uni-bremen.de'],
+['Friedrich Schiller University Jena','FSU','Jena','Germany','Germany','Optics, life sciences, humanities','uni-jena.de'],
+['Ulm University','ULM','Ulm','Germany','Germany','Medicine, computer science, finance','uni-ulm.de'],
+['ETH Zurich','ETH','Zurich','Switzerland','Europe','Science and engineering','ethz.ch'],
+['EPFL','EPFL','Lausanne','Switzerland','Europe','Engineering, computing, life sciences','epfl.ch'],
+['University of Oxford','OXF','Oxford','United Kingdom','Europe','Broad research university','ox.ac.uk'],
+['University of Cambridge','CAM','Cambridge','United Kingdom','Europe','Sciences, engineering, humanities','cam.ac.uk'],
+['Imperial College London','ICL','London','United Kingdom','Europe','Science, engineering, medicine, business','imperial.ac.uk'],
+['University College London','UCL','London','United Kingdom','Europe','Architecture, education, sciences','ucl.ac.uk'],
+['University of Edinburgh','EDI','Edinburgh','United Kingdom','Europe','Informatics, medicine, humanities','ed.ac.uk'],
+['Delft University of Technology','DELFT','Delft','Netherlands','Europe','Engineering, architecture, design','tudelft.nl'],
+['University of Amsterdam','UVA','Amsterdam','Netherlands','Europe','Social sciences, humanities, sciences','uva.nl'],
+['KU Leuven','KUL','Leuven','Belgium','Europe','Engineering, theology, sciences','kuleuven.be'],
+['University of Copenhagen','UCPH','Copenhagen','Denmark','Europe','Health, sciences, law','ku.dk'],
+['KTH Royal Institute of Technology','KTH','Stockholm','Sweden','Europe','Engineering and technology','kth.se'],
+['University of Helsinki','HEL','Helsinki','Finland','Europe','Sciences, education, humanities','helsinki.fi'],
+['Sorbonne University','SORB','Paris','France','Europe','Sciences, medicine, humanities','sorbonne-universite.fr'],
+['Bocconi University','BOC','Milan','Italy','Europe','Business, economics, law','unibocconi.eu'],
+['Politecnico di Milano','POLI','Milan','Italy','Europe','Engineering, architecture, design','polimi.it'],
+['University of Vienna','UNIV','Vienna','Austria','Europe','Humanities, sciences, law','univie.ac.at'],
+['TU Wien','TUW','Vienna','Austria','Europe','Engineering, informatics, architecture','tuwien.at'],
+['Stanford University','STAN','Stanford, CA','United States','North America','Engineering, computer science, business','stanford.edu'],
+['Massachusetts Institute of Technology','MIT','Cambridge, MA','United States','North America','Engineering, science, computing','mit.edu'],
+['Harvard University','HVD','Cambridge, MA','United States','North America','Law, medicine, business, liberal arts','harvard.edu'],
+['Carnegie Mellon University','CMU','Pittsburgh, PA','United States','North America','Computer science, robotics, arts','cmu.edu'],
+['UC Berkeley','UCB','Berkeley, CA','United States','North America','Engineering, sciences, public policy','berkeley.edu'],
+['Columbia University','COL','New York, NY','United States','North America','Journalism, business, sciences','columbia.edu'],
+['University of Toronto','UTO','Toronto','Canada','North America','Medicine, engineering, AI','utoronto.ca'],
+['University of British Columbia','UBC','Vancouver','Canada','North America','Sciences, forestry, engineering','ubc.ca'],
+['McGill University','MCG','Montreal','Canada','North America','Medicine, law, sciences','mcgill.ca'],
+['National University of Singapore','NUS','Singapore','Singapore','Asia','Engineering, computing, business','nus.edu.sg'],
+['Nanyang Technological University','NTU','Singapore','Singapore','Asia','Engineering, materials, business','ntu.edu.sg'],
+['Tsinghua University','THU','Beijing','China','Asia','Engineering, computer science','tsinghua.edu.cn'],
+['Peking University','PKU','Beijing','China','Asia','Humanities, sciences, medicine','pku.edu.cn'],
+['University of Tokyo','UTK','Tokyo','Japan','Asia','Broad research university','u-tokyo.ac.jp'],
+['KAIST','KAI','Daejeon','South Korea','Asia','Engineering and technology','kaist.ac.kr'],
+['Seoul National University','SNU','Seoul','South Korea','Asia','Broad research university','snu.ac.kr'],
+['University of Hong Kong','HKU','Hong Kong','Hong Kong','Asia','Medicine, law, sciences','hku.hk'],
+['LUMS','LUMS','Lahore','Pakistan','Asia','Business, computing, social sciences','lums.edu.pk'],
+['NUST','NUST','Islamabad','Pakistan','Asia','Engineering, computing, sciences','nust.edu.pk'],
+['University of Melbourne','UOM','Melbourne','Australia','Oceania','Medicine, law, sciences','unimelb.edu.au'],
+['University of Sydney','USY','Sydney','Australia','Oceania','Medicine, architecture, sciences','sydney.edu.au'],
+['Australian National University','ANU','Canberra','Australia','Oceania','Public policy, sciences, Asian studies','anu.edu.au'],
+["University of Tirana", "TIRAN", "Tirana", "Albania", "Europe", "Research university", "unitir.edu.al"],
+["University of Andorra", "ANDOR", "Sant Julià de Lòria", "Andorra", "Europe", "Research university", "uda.ad"],
+["University of Innsbruck", "INNSB", "Innsbruck", "Austria", "Europe", "Research university", "uibk.ac.at"],
+["University of Graz", "GRAZ", "Graz", "Austria", "Europe", "Research university", "uni-graz.at"],
+["Johannes Kepler University Linz", "JKU", "Linz", "Austria", "Europe", "Research university", "jku.at"],
+["Belarusian State University", "BSUBY", "Minsk", "Belarus", "Europe", "Research university", "bsu.by"],
+["Ghent University", "UGENT", "Ghent", "Belgium", "Europe", "Research university", "ugent.be"],
+["UCLouvain", "UCLV", "Louvain-la-Neuve", "Belgium", "Europe", "Research university", "uclouvain.be"],
+["Université libre de Bruxelles", "ULB", "Brussels", "Belgium", "Europe", "Research university", "ulb.be"],
+["Vrije Universiteit Brussel", "VUB", "Brussels", "Belgium", "Europe", "Research university", "vub.be"],
+["University of Sarajevo", "UNSA", "Sarajevo", "Bosnia and Herzegovina", "Europe", "Research university", "unsa.ba"],
+["Sofia University", "SOFIA", "Sofia", "Bulgaria", "Europe", "Research university", "uni-sofia.bg"],
+["University of Zagreb", "UNIZG", "Zagreb", "Croatia", "Europe", "Research university", "unizg.hr"],
+["University of Cyprus", "UCY", "Nicosia", "Cyprus", "Europe", "Research university", "ucy.ac.cy"],
+["Charles University", "CUNI", "Prague", "Czechia", "Europe", "Research university", "cuni.cz"],
+["Czech Technical University in Prague", "CVUT", "Prague", "Czechia", "Europe", "Research university", "cvut.cz"],
+["Masaryk University", "MUNI", "Brno", "Czechia", "Europe", "Research university", "muni.cz"],
+["Aarhus University", "AU", "Aarhus", "Denmark", "Europe", "Research university", "au.dk"],
+["Technical University of Denmark", "DTU", "Kongens Lyngby", "Denmark", "Europe", "Research university", "dtu.dk"],
+["Aalborg University", "AAU", "Aalborg", "Denmark", "Europe", "Research university", "aau.dk"],
+["University of Tartu", "TARTU", "Tartu", "Estonia", "Europe", "Research university", "ut.ee"],
+["Tallinn University of Technology", "TALTEC", "Tallinn", "Estonia", "Europe", "Research university", "taltech.ee"],
+["Aalto University", "AALTO", "Espoo", "Finland", "Europe", "Research university", "aalto.fi"],
+["Tampere University", "TUNI", "Tampere", "Finland", "Europe", "Research university", "tuni.fi"],
+["University of Turku", "UTU", "Turku", "Finland", "Europe", "Research university", "utu.fi"],
+["PSL University", "PSL", "Paris", "France", "Europe", "Research university", "psl.eu"],
+["École Polytechnique", "EP", "Palaiseau", "France", "Europe", "Research university", "polytechnique.edu"],
+["Paris-Saclay University", "UPSAY", "Gif-sur-Yvette", "France", "Europe", "Research university", "universite-paris-saclay.fr"],
+["Sciences Po", "SPO", "Paris", "France", "Europe", "Research university", "sciencespo.fr"],
+["Université Grenoble Alpes", "UGA", "Grenoble", "France", "Europe", "Research university", "univ-grenoble-alpes.fr"],
+["University of Strasbourg", "UNISTR", "Strasbourg", "France", "Europe", "Research university", "unistra.fr"],
+["National and Kapodistrian University of Athens", "NKUA", "Athens", "Greece", "Europe", "Research university", "uoa.gr"],
+["Aristotle University of Thessaloniki", "AUTH", "Thessaloniki", "Greece", "Europe", "Research university", "auth.gr"],
+["National Technical University of Athens", "NTUA", "Athens", "Greece", "Europe", "Research university", "ntua.gr"],
+["Eötvös Loránd University", "ELTE", "Budapest", "Hungary", "Europe", "Research university", "elte.hu"],
+["Budapest University of Technology and Economics", "BME", "Budapest", "Hungary", "Europe", "Research university", "bme.hu"],
+["Corvinus University of Budapest", "CORV", "Budapest", "Hungary", "Europe", "Research university", "uni-corvinus.hu"],
+["University of Iceland", "HI", "Reykjavik", "Iceland", "Europe", "Research university", "hi.is"],
+["Reykjavik University", "RU", "Reykjavik", "Iceland", "Europe", "Research university", "ru.is"],
+["Trinity College Dublin", "TCD", "Dublin", "Ireland", "Europe", "Research university", "tcd.ie"],
+["University College Dublin", "UCD", "Dublin", "Ireland", "Europe", "Research university", "ucd.ie"],
+["University of Galway", "GALWAY", "Galway", "Ireland", "Europe", "Research university", "universityofgalway.ie"],
+["University College Cork", "UCC", "Cork", "Ireland", "Europe", "Research university", "ucc.ie"],
+["Sapienza University of Rome", "SAPIE", "Rome", "Italy", "Europe", "Research university", "uniroma1.it"],
+["University of Bologna", "UNIBO", "Bologna", "Italy", "Europe", "Research university", "unibo.it"],
+["University of Padua", "UNIPD", "Padua", "Italy", "Europe", "Research university", "unipd.it"],
+["Politecnico di Torino", "POLITO", "Turin", "Italy", "Europe", "Research university", "polito.it"],
+["University of Pisa", "UNIPI", "Pisa", "Italy", "Europe", "Research university", "unipi.it"],
+["University of Florence", "UNIFI", "Florence", "Italy", "Europe", "Research university", "unifi.it"],
+["University of Naples Federico II", "UNINA", "Naples", "Italy", "Europe", "Research university", "unina.it"],
+["University of Pristina", "UPR", "Pristina", "Kosovo", "Europe", "Research university", "uni-pr.edu"],
+["University of Latvia", "LU", "Riga", "Latvia", "Europe", "Research university", "lu.lv"],
+["Riga Technical University", "RTU", "Riga", "Latvia", "Europe", "Research university", "rtu.lv"],
+["University of Liechtenstein", "UNILI", "Vaduz", "Liechtenstein", "Europe", "Research university", "uni.li"],
+["Vilnius University", "VU", "Vilnius", "Lithuania", "Europe", "Research university", "vu.lt"],
+["Kaunas University of Technology", "KTU", "Kaunas", "Lithuania", "Europe", "Research university", "ktu.edu"],
+["University of Luxembourg", "UNILU", "Esch-sur-Alzette", "Luxembourg", "Europe", "Research university", "uni.lu"],
+["University of Malta", "UMT", "Msida", "Malta", "Europe", "Research university", "um.edu.mt"],
+["Moldova State University", "USM", "Chișinău", "Moldova", "Europe", "Research university", "usm.md"],
+["University of Montenegro", "UCG", "Podgorica", "Montenegro", "Europe", "Research university", "ucg.ac.me"],
+["Utrecht University", "UTR", "Utrecht", "Netherlands", "Europe", "Research university", "uu.nl"],
+["Leiden University", "LEIDEN", "Leiden", "Netherlands", "Europe", "Research university", "universiteitleiden.nl"],
+["Eindhoven University of Technology", "TUE", "Eindhoven", "Netherlands", "Europe", "Research university", "tue.nl"],
+["University of Groningen", "RUG", "Groningen", "Netherlands", "Europe", "Research university", "rug.nl"],
+["Wageningen University", "WUR", "Wageningen", "Netherlands", "Europe", "Agriculture, food and life sciences", "wur.nl"],
+["Erasmus University Rotterdam", "EUR", "Rotterdam", "Netherlands", "Europe", "Business, economics and law", "eur.nl"],
+["Vrije Universiteit Amsterdam", "VUA", "Amsterdam", "Netherlands", "Europe", "Research university", "vu.nl"],
+["Maastricht University", "UM", "Maastricht", "Netherlands", "Europe", "Research university", "maastrichtuniversity.nl"],
+["University of Twente", "UT", "Enschede", "Netherlands", "Europe", "Research university", "utwente.nl"],
+["Ss. Cyril and Methodius University", "UKIM", "Skopje", "North Macedonia", "Europe", "Research university", "ukim.edu.mk"],
+["University of Oslo", "UIO", "Oslo", "Norway", "Europe", "Research university", "uio.no"],
+["Norwegian University of Science and Technology", "NTNU", "Trondheim", "Norway", "Europe", "Research university", "ntnu.edu"],
+["University of Bergen", "UIB", "Bergen", "Norway", "Europe", "Research university", "uib.no"],
+["University of Warsaw", "UW", "Warsaw", "Poland", "Europe", "Research university", "uw.edu.pl"],
+["Jagiellonian University", "UJ", "Kraków", "Poland", "Europe", "Research university", "uj.edu.pl"],
+["Warsaw University of Technology", "PW", "Warsaw", "Poland", "Europe", "Research university", "pw.edu.pl"],
+["AGH University of Krakow", "AGH", "Kraków", "Poland", "Europe", "Research university", "agh.edu.pl"],
+["University of Lisbon", "ULIS", "Lisbon", "Portugal", "Europe", "Research university", "ulisboa.pt"],
+["University of Porto", "UPORTO", "Porto", "Portugal", "Europe", "Research university", "up.pt"],
+["University of Coimbra", "UC", "Coimbra", "Portugal", "Europe", "Research university", "uc.pt"],
+["NOVA University Lisbon", "NOVA", "Lisbon", "Portugal", "Europe", "Research university", "unl.pt"],
+["Babeș-Bolyai University", "UBB", "Cluj-Napoca", "Romania", "Europe", "Research university", "ubbcluj.ro"],
+["University of Bucharest", "UNIBUC", "Bucharest", "Romania", "Europe", "Research university", "unibuc.ro"],
+["Politehnica University of Bucharest", "UPB", "Bucharest", "Romania", "Europe", "Research university", "upb.ro"],
+["Lomonosov Moscow State University", "MSU", "Moscow", "Russia", "Europe", "Research university", "msu.ru"],
+["Saint Petersburg State University", "SPBU", "Saint Petersburg", "Russia", "Europe", "Research university", "spbu.ru"],
+["HSE University", "HSE", "Moscow", "Russia", "Europe", "Research university", "hse.ru"],
+["Moscow Institute of Physics and Technology", "MIPT", "Dolgoprudny", "Russia", "Europe", "Research university", "mipt.ru"],
+["University of Belgrade", "UB", "Belgrade", "Serbia", "Europe", "Research university", "bg.ac.rs"],
+["Comenius University Bratislava", "UNIBA", "Bratislava", "Slovakia", "Europe", "Research university", "uniba.sk"],
+["Slovak University of Technology", "STUBA", "Bratislava", "Slovakia", "Europe", "Research university", "stuba.sk"],
+["University of Ljubljana", "UNILJ", "Ljubljana", "Slovenia", "Europe", "Research university", "uni-lj.si"],
+["University of Barcelona", "UBAR", "Barcelona", "Spain", "Europe", "Research university", "ub.edu"],
+["Autonomous University of Madrid", "UAM", "Madrid", "Spain", "Europe", "Research university", "uam.es"],
+["Complutense University of Madrid", "UCM", "Madrid", "Spain", "Europe", "Research university", "ucm.es"],
+["Universitat Politècnica de Catalunya", "UPC", "Barcelona", "Spain", "Europe", "Research university", "upc.edu"],
+["Pompeu Fabra University", "UPF", "Barcelona", "Spain", "Europe", "Research university", "upf.edu"],
+["Universidad Politécnica de Madrid", "UPM", "Madrid", "Spain", "Europe", "Research university", "upm.es"],
+["University of Valencia", "UV", "Valencia", "Spain", "Europe", "Research university", "uv.es"],
+["University of Navarra", "UNAV", "Pamplona", "Spain", "Europe", "Research university", "unav.edu"],
+["Lund University", "LUND", "Lund", "Sweden", "Europe", "Research university", "lu.se"],
+["Uppsala University", "UPPS", "Uppsala", "Sweden", "Europe", "Research university", "uu.se"],
+["Stockholm University", "SUSE", "Stockholm", "Sweden", "Europe", "Research university", "su.se"],
+["Chalmers University of Technology", "CHALM", "Gothenburg", "Sweden", "Europe", "Research university", "chalmers.se"],
+["University of Gothenburg", "GU", "Gothenburg", "Sweden", "Europe", "Research university", "gu.se"],
+["Karolinska Institute", "KI", "Stockholm", "Sweden", "Europe", "Medicine and life sciences", "ki.se"],
+["University of Zurich", "UZH", "Zurich", "Switzerland", "Europe", "Research university", "uzh.ch"],
+["University of Geneva", "UNIGE", "Geneva", "Switzerland", "Europe", "Research university", "unige.ch"],
+["University of Bern", "UNIBE", "Bern", "Switzerland", "Europe", "Research university", "unibe.ch"],
+["University of Basel", "UNIBAS", "Basel", "Switzerland", "Europe", "Research university", "unibas.ch"],
+["University of Lausanne", "UNIL", "Lausanne", "Switzerland", "Europe", "Research university", "unil.ch"],
+["University of St. Gallen", "HSG", "St. Gallen", "Switzerland", "Europe", "Business and economics", "unisg.ch"],
+["Boğaziçi University", "BOUN", "Istanbul", "Turkey", "Europe", "Research university", "boun.edu.tr"],
+["Middle East Technical University", "METU", "Ankara", "Turkey", "Europe", "Research university", "metu.edu.tr"],
+["Istanbul Technical University", "ITU", "Istanbul", "Turkey", "Europe", "Research university", "itu.edu.tr"],
+["Koç University", "KOC", "Istanbul", "Turkey", "Europe", "Research university", "ku.edu.tr"],
+["Bilkent University", "BILK", "Ankara", "Turkey", "Europe", "Research university", "bilkent.edu.tr"],
+["Sabancı University", "SABAN", "Istanbul", "Turkey", "Europe", "Research university", "sabanciuniv.edu"],
+["Istanbul University", "IU", "Istanbul", "Turkey", "Europe", "Research university", "istanbul.edu.tr"],
+["Taras Shevchenko National University of Kyiv", "KNU", "Kyiv", "Ukraine", "Europe", "Research university", "knu.ua"],
+["Igor Sikorsky Kyiv Polytechnic Institute", "KPI", "Kyiv", "Ukraine", "Europe", "Research university", "kpi.ua"],
+["Lviv Polytechnic National University", "LPNU", "Lviv", "Ukraine", "Europe", "Research university", "lpnu.ua"],
+["University of Manchester", "MANCH", "Manchester", "United Kingdom", "Europe", "Research university", "manchester.ac.uk"],
+["King's College London", "KCL", "London", "United Kingdom", "Europe", "Research university", "kcl.ac.uk"],
+["London School of Economics", "LSE", "London", "United Kingdom", "Europe", "Economics, politics and social sciences", "lse.ac.uk"],
+["University of Warwick", "WARW", "Coventry", "United Kingdom", "Europe", "Research university", "warwick.ac.uk"],
+["University of Bristol", "BRIS", "Bristol", "United Kingdom", "Europe", "Research university", "bristol.ac.uk"],
+["University of Glasgow", "GLAS", "Glasgow", "United Kingdom", "Europe", "Research university", "gla.ac.uk"],
+["Durham University", "DURH", "Durham", "United Kingdom", "Europe", "Research university", "durham.ac.uk"],
+["University of St Andrews", "STAND", "St Andrews", "United Kingdom", "Europe", "Research university", "st-andrews.ac.uk"],
+["University of Leeds", "LEEDS", "Leeds", "United Kingdom", "Europe", "Research university", "leeds.ac.uk"],
+["University of Birmingham", "BHAM", "Birmingham", "United Kingdom", "Europe", "Research university", "birmingham.ac.uk"],
+["University of Southampton", "SOTON", "Southampton", "United Kingdom", "Europe", "Research university", "southampton.ac.uk"],
+["University of Sheffield", "SHEF", "Sheffield", "United Kingdom", "Europe", "Research university", "sheffield.ac.uk"],
+["University of Nottingham", "NOTT", "Nottingham", "United Kingdom", "Europe", "Research university", "nottingham.ac.uk"],
+["Cardiff University", "CARD", "Cardiff", "United Kingdom", "Europe", "Research university", "cardiff.ac.uk"],
+["Queen's University Belfast", "QUB", "Belfast", "United Kingdom", "Europe", "Research university", "qub.ac.uk"],
+["University of Exeter", "EXET", "Exeter", "United Kingdom", "Europe", "Research university", "exeter.ac.uk"],
+["Kabul University", "KABUL", "Kabul", "Afghanistan", "Asia", "Research university", "ku.edu.af"],
+["Yerevan State University", "YSU", "Yerevan", "Armenia", "Asia", "Research university", "ysu.am"],
+["American University of Armenia", "AUA", "Yerevan", "Armenia", "Asia", "Research university", "aua.am"],
+["Baku State University", "BSUAZ", "Baku", "Azerbaijan", "Asia", "Research university", "bsu.edu.az"],
+["ADA University", "ADA", "Baku", "Azerbaijan", "Asia", "Research university", "ada.edu.az"],
+["University of Bahrain", "UOB", "Zallaq", "Bahrain", "Asia", "Research university", "uob.edu.bh"],
+["University of Dhaka", "DU", "Dhaka", "Bangladesh", "Asia", "Research university", "du.ac.bd"],
+["Bangladesh University of Engineering and Technology", "BUET", "Dhaka", "Bangladesh", "Asia", "Engineering and technology", "buet.ac.bd"],
+["BRAC University", "BRACU", "Dhaka", "Bangladesh", "Asia", "Research university", "bracu.ac.bd"],
+["North South University", "NSU", "Dhaka", "Bangladesh", "Asia", "Research university", "northsouth.edu"],
+["Royal University of Bhutan", "RUB", "Thimphu", "Bhutan", "Asia", "Research university", "rub.edu.bt"],
+["Universiti Brunei Darussalam", "UBD", "Bandar Seri Begawan", "Brunei", "Asia", "Research university", "ubd.edu.bn"],
+["Royal University of Phnom Penh", "RUPP", "Phnom Penh", "Cambodia", "Asia", "Research university", "rupp.edu.kh"],
+["Fudan University", "FDU", "Shanghai", "China", "Asia", "Research university", "fudan.edu.cn"],
+["Shanghai Jiao Tong University", "SJTU", "Shanghai", "China", "Asia", "Research university", "sjtu.edu.cn"],
+["Zhejiang University", "ZJU", "Hangzhou", "China", "Asia", "Research university", "zju.edu.cn"],
+["University of Science and Technology of China", "USTC", "Hefei", "China", "Asia", "Research university", "ustc.edu.cn"],
+["Nanjing University", "NJU", "Nanjing", "China", "Asia", "Research university", "nju.edu.cn"],
+["Wuhan University", "WHU", "Wuhan", "China", "Asia", "Research university", "whu.edu.cn"],
+["Sun Yat-sen University", "SYSU", "Guangzhou", "China", "Asia", "Research university", "sysu.edu.cn"],
+["Harbin Institute of Technology", "HIT", "Harbin", "China", "Asia", "Research university", "hit.edu.cn"],
+["Tbilisi State University", "TSU", "Tbilisi", "Georgia", "Asia", "Research university", "tsu.ge"],
+["Ilia State University", "ILIA", "Tbilisi", "Georgia", "Asia", "Research university", "iliauni.edu.ge"],
+["Hong Kong University of Science and Technology", "HKUST", "Hong Kong", "Hong Kong", "Asia", "Research university", "ust.hk"],
+["Chinese University of Hong Kong", "CUHK", "Hong Kong", "Hong Kong", "Asia", "Research university", "cuhk.edu.hk"],
+["Hong Kong Polytechnic University", "POLYU", "Hong Kong", "Hong Kong", "Asia", "Research university", "polyu.edu.hk"],
+["City University of Hong Kong", "CITYU", "Hong Kong", "Hong Kong", "Asia", "Research university", "cityu.edu.hk"],
+["IIT Bombay", "IITB", "Mumbai", "India", "Asia", "Engineering and technology", "iitb.ac.in"],
+["IIT Delhi", "IITD", "New Delhi", "India", "Asia", "Engineering and technology", "iitd.ac.in"],
+["IIT Madras", "IITM", "Chennai", "India", "Asia", "Engineering and technology", "iitm.ac.in"],
+["IIT Kanpur", "IITK", "Kanpur", "India", "Asia", "Engineering and technology", "iitk.ac.in"],
+["IIT Kharagpur", "IITKGP", "Kharagpur", "India", "Asia", "Engineering and technology", "iitkgp.ac.in"],
+["Indian Institute of Science", "IISC", "Bengaluru", "India", "Asia", "Science and engineering research", "iisc.ac.in"],
+["Jawaharlal Nehru University", "JNU", "New Delhi", "India", "Asia", "Research university", "jnu.ac.in"],
+["University of Delhi", "DELHI", "New Delhi", "India", "Asia", "Research university", "du.ac.in"],
+["Indian Institute of Management Ahmedabad", "IIMA", "Ahmedabad", "India", "Asia", "Management", "iima.ac.in"],
+["BITS Pilani", "BITS", "Pilani", "India", "Asia", "Research university", "bits-pilani.ac.in"],
+["IIIT Hyderabad", "IIITH", "Hyderabad", "India", "Asia", "Computing and research", "iiit.ac.in"],
+["Universitas Indonesia", "UI", "Depok", "Indonesia", "Asia", "Research university", "ui.ac.id"],
+["Institut Teknologi Bandung", "ITB", "Bandung", "Indonesia", "Asia", "Research university", "itb.ac.id"],
+["Universitas Gadjah Mada", "UGM", "Yogyakarta", "Indonesia", "Asia", "Research university", "ugm.ac.id"],
+["University of Tehran", "UTEH", "Tehran", "Iran", "Asia", "Research university", "ut.ac.ir"],
+["Sharif University of Technology", "SHARIF", "Tehran", "Iran", "Asia", "Engineering and technology", "sharif.edu"],
+["Amirkabir University of Technology", "AUT", "Tehran", "Iran", "Asia", "Research university", "aut.ac.ir"],
+["University of Baghdad", "UOBAG", "Baghdad", "Iraq", "Asia", "Research university", "uobaghdad.edu.iq"],
+["Hebrew University of Jerusalem", "HUJI", "Jerusalem", "Israel", "Asia", "Research university", "huji.ac.il"],
+["Technion", "TECH", "Haifa", "Israel", "Asia", "Engineering and technology", "technion.ac.il"],
+["Tel Aviv University", "TAU", "Tel Aviv", "Israel", "Asia", "Research university", "tau.ac.il"],
+["Weizmann Institute of Science", "WIS", "Rehovot", "Israel", "Asia", "Science research", "weizmann.ac.il"],
+["Kyoto University", "KYOTO", "Kyoto", "Japan", "Asia", "Research university", "kyoto-u.ac.jp"],
+["Osaka University", "OSAKA", "Osaka", "Japan", "Asia", "Research university", "osaka-u.ac.jp"],
+["Tohoku University", "TOHOKU", "Sendai", "Japan", "Asia", "Research university", "tohoku.ac.jp"],
+["Nagoya University", "NAGOYA", "Nagoya", "Japan", "Asia", "Research university", "nagoya-u.ac.jp"],
+["Institute of Science Tokyo", "ISCT", "Tokyo", "Japan", "Asia", "Science, engineering and medicine", "isct.ac.jp"],
+["Hokkaido University", "HOKU", "Sapporo", "Japan", "Asia", "Research university", "hokudai.ac.jp"],
+["Kyushu University", "KYUSHU", "Fukuoka", "Japan", "Asia", "Research university", "kyushu-u.ac.jp"],
+["Waseda University", "WASEDA", "Tokyo", "Japan", "Asia", "Research university", "waseda.jp"],
+["Keio University", "KEIO", "Tokyo", "Japan", "Asia", "Research university", "keio.ac.jp"],
+["University of Jordan", "UJO", "Amman", "Jordan", "Asia", "Research university", "ju.edu.jo"],
+["Nazarbayev University", "NU", "Astana", "Kazakhstan", "Asia", "Research university", "nu.edu.kz"],
+["Al-Farabi Kazakh National University", "KAZNU", "Almaty", "Kazakhstan", "Asia", "Research university", "kaznu.kz"],
+["Kuwait University", "KUW", "Kuwait City", "Kuwait", "Asia", "Research university", "ku.edu.kw"],
+["American University of Central Asia", "AUCA", "Bishkek", "Kyrgyzstan", "Asia", "Research university", "auca.kg"],
+["National University of Laos", "NUOL", "Vientiane", "Laos", "Asia", "Research university", "nuol.edu.la"],
+["American University of Beirut", "AUB", "Beirut", "Lebanon", "Asia", "Research university", "aub.edu.lb"],
+["University of Malaya", "UMY", "Kuala Lumpur", "Malaysia", "Asia", "Research university", "um.edu.my"],
+["Universiti Kebangsaan Malaysia", "UKM", "Bangi", "Malaysia", "Asia", "Research university", "ukm.my"],
+["Universiti Sains Malaysia", "USMY", "Penang", "Malaysia", "Asia", "Research university", "usm.my"],
+["Universiti Putra Malaysia", "UPMY", "Serdang", "Malaysia", "Asia", "Research university", "upm.edu.my"],
+["Universiti Teknologi Malaysia", "UTMY", "Johor Bahru", "Malaysia", "Asia", "Research university", "utm.my"],
+["Maldives National University", "MNU", "Malé", "Maldives", "Asia", "Research university", "mnu.edu.mv"],
+["National University of Mongolia", "NUM", "Ulaanbaatar", "Mongolia", "Asia", "Research university", "num.edu.mn"],
+["Tribhuvan University", "TUNP", "Kathmandu", "Nepal", "Asia", "Research university", "tu.edu.np"],
+["Kathmandu University", "KUNP", "Dhulikhel", "Nepal", "Asia", "Research university", "ku.edu.np"],
+["Sultan Qaboos University", "SQU", "Muscat", "Oman", "Asia", "Research university", "squ.edu.om"],
+["Quaid-i-Azam University", "QAU", "Islamabad", "Pakistan", "Asia", "Research university", "qau.edu.pk"],
+["COMSATS University Islamabad", "COMS", "Islamabad", "Pakistan", "Asia", "Research university", "comsats.edu.pk"],
+["GIK Institute", "GIKI", "Topi", "Pakistan", "Asia", "Engineering and technology", "giki.edu.pk"],
+["University of the Punjab", "PU", "Lahore", "Pakistan", "Asia", "Research university", "pu.edu.pk"],
+["Aga Khan University", "AKU", "Karachi", "Pakistan", "Asia", "Medicine and health sciences", "aku.edu"],
+["Institute of Business Administration Karachi", "IBA", "Karachi", "Pakistan", "Asia", "Business and computing", "iba.edu.pk"],
+["University of Engineering and Technology Lahore", "UETL", "Lahore", "Pakistan", "Asia", "Engineering", "uet.edu.pk"],
+["FAST National University", "FAST", "Islamabad", "Pakistan", "Asia", "Computing and engineering", "nu.edu.pk"],
+["University of Karachi", "UOK", "Karachi", "Pakistan", "Asia", "Research university", "uok.edu.pk"],
+["Habib University", "HABIB", "Karachi", "Pakistan", "Asia", "Research university", "habib.edu.pk"],
+["PIEAS", "PIEAS", "Islamabad", "Pakistan", "Asia", "Engineering and applied sciences", "pieas.edu.pk"],
+["Birzeit University", "BZU", "Birzeit", "Palestine", "Asia", "Research university", "birzeit.edu"],
+["University of the Philippines", "UPH", "Quezon City", "Philippines", "Asia", "Research university", "up.edu.ph"],
+["Ateneo de Manila University", "ADMU", "Quezon City", "Philippines", "Asia", "Research university", "ateneo.edu"],
+["De La Salle University", "DLSU", "Manila", "Philippines", "Asia", "Research university", "dlsu.edu.ph"],
+["Qatar University", "QU", "Doha", "Qatar", "Asia", "Research university", "qu.edu.qa"],
+["Hamad Bin Khalifa University", "HBKU", "Doha", "Qatar", "Asia", "Research university", "hbku.edu.qa"],
+["KAUST", "KAUST", "Thuwal", "Saudi Arabia", "Asia", "Science and engineering research", "kaust.edu.sa"],
+["King Saud University", "KSU", "Riyadh", "Saudi Arabia", "Asia", "Research university", "ksu.edu.sa"],
+["KFUPM", "KFUPM", "Dhahran", "Saudi Arabia", "Asia", "Petroleum, engineering and sciences", "kfupm.edu.sa"],
+["King Abdulaziz University", "KAU", "Jeddah", "Saudi Arabia", "Asia", "Research university", "kau.edu.sa"],
+["Singapore Management University", "SMU", "Singapore", "Singapore", "Asia", "Research university", "smu.edu.sg"],
+["Singapore University of Technology and Design", "SUTD", "Singapore", "Singapore", "Asia", "Research university", "sutd.edu.sg"],
+["Yonsei University", "YONSEI", "Seoul", "South Korea", "Asia", "Research university", "yonsei.ac.kr"],
+["Korea University", "KOREA", "Seoul", "South Korea", "Asia", "Research university", "korea.ac.kr"],
+["POSTECH", "POST", "Pohang", "South Korea", "Asia", "Science and engineering", "postech.ac.kr"],
+["Sungkyunkwan University", "SKKU", "Seoul", "South Korea", "Asia", "Research university", "skku.edu"],
+["Hanyang University", "HYU", "Seoul", "South Korea", "Asia", "Research university", "hanyang.ac.kr"],
+["University of Colombo", "UCMB", "Colombo", "Sri Lanka", "Asia", "Research university", "cmb.ac.lk"],
+["University of Peradeniya", "PDN", "Peradeniya", "Sri Lanka", "Asia", "Research university", "pdn.ac.lk"],
+["University of Moratuwa", "MORA", "Moratuwa", "Sri Lanka", "Asia", "Research university", "uom.lk"],
+["National Taiwan University", "NTW", "Taipei", "Taiwan", "Asia", "Research university", "ntu.edu.tw"],
+["National Tsing Hua University", "NTHU", "Hsinchu", "Taiwan", "Asia", "Research university", "nthu.edu.tw"],
+["National Yang Ming Chiao Tung University", "NYCU", "Hsinchu", "Taiwan", "Asia", "Research university", "nycu.edu.tw"],
+["National Cheng Kung University", "NCKU", "Tainan", "Taiwan", "Asia", "Research university", "ncku.edu.tw"],
+["Tajik National University", "TNU", "Dushanbe", "Tajikistan", "Asia", "Research university", "tnu.tj"],
+["Chulalongkorn University", "CHULA", "Bangkok", "Thailand", "Asia", "Research university", "chula.ac.th"],
+["Mahidol University", "MAHI", "Bangkok", "Thailand", "Asia", "Research university", "mahidol.ac.th"],
+["Chiang Mai University", "CMAI", "Chiang Mai", "Thailand", "Asia", "Research university", "cmu.ac.th"],
+["Kasetsart University", "KASET", "Bangkok", "Thailand", "Asia", "Research university", "ku.ac.th"],
+["Asian Institute of Technology", "AIT", "Pathum Thani", "Thailand", "Asia", "Research university", "ait.ac.th"],
+["Thammasat University", "TU", "Bangkok", "Thailand", "Asia", "Research university", "tu.ac.th"],
+["National University of Timor-Leste", "UNTL", "Dili", "Timor-Leste", "Asia", "Research university", "untl.edu.tl"],
+["Khalifa University", "KUAE", "Abu Dhabi", "United Arab Emirates", "Asia", "Research university", "ku.ac.ae"],
+["United Arab Emirates University", "UAEU", "Al Ain", "United Arab Emirates", "Asia", "Research university", "uaeu.ac.ae"],
+["NYU Abu Dhabi", "NYUAD", "Abu Dhabi", "United Arab Emirates", "Asia", "Research university", "nyuad.nyu.edu"],
+["American University of Sharjah", "AUS", "Sharjah", "United Arab Emirates", "Asia", "Research university", "aus.edu"],
+["MBZUAI", "MBZUAI", "Abu Dhabi", "United Arab Emirates", "Asia", "Artificial intelligence", "mbzuai.ac.ae"],
+["Zayed University", "ZU", "Abu Dhabi", "United Arab Emirates", "Asia", "Research university", "zu.ac.ae"],
+["National University of Uzbekistan", "NUUZ", "Tashkent", "Uzbekistan", "Asia", "Research university", "nuu.uz"],
+["Westminster International University in Tashkent", "WIUT", "Tashkent", "Uzbekistan", "Asia", "Research university", "wiut.uz"],
+["Vietnam National University Hanoi", "VNU", "Hanoi", "Vietnam", "Asia", "Research university", "vnu.edu.vn"],
+["Vietnam National University Ho Chi Minh City", "VNUHCM", "Ho Chi Minh City", "Vietnam", "Asia", "Research university", "vnuhcm.edu.vn"],
+["Hanoi University of Science and Technology", "HUST", "Hanoi", "Vietnam", "Asia", "Engineering and technology", "hust.edu.vn"],
+["VinUniversity", "VINU", "Hanoi", "Vietnam", "Asia", "Research university", "vinuni.edu.vn"]
+];
+(function(){
+  var REG=['All','Germany','Europe','North America','Asia','Oceania'],reg='All',shown=24,PAGE=24;
+  var q=$('#u-q'),cs=$('#u-country'),grid=$('#u-grid'),cnt=$('#u-count'),more=$('#u-more'),chips=$('#u-chips');
+  Array.from(new Set(U.map(function(u){return u[3]}))).sort().forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;cs.appendChild(o)});
+  REG.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=r;b.setAttribute('aria-pressed',r===reg);b.addEventListener('click',function(){reg=r;shown=PAGE;chips.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});render()});chips.appendChild(b)});
+  function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+  function render(){
+    var t=q.value.trim().toLowerCase(),c=cs.value;
+    var list=U.filter(function(u){return (reg==='All'||u[4]===reg)&&(!c||u[3]===c)&&(!t||(u.slice(0,6).join(' ').toLowerCase().indexOf(t)>-1))});
+    cnt.textContent=list.length+(list.length===1?' university':' universities');
+    grid.innerHTML='';
+    if(!list.length){grid.innerHTML='<p class="empty">No match. Try a different name, city or subject.</p>'}
+    list.slice(0,shown).forEach(function(u){
+      var d=document.createElement('div');d.className='uni';
+      var h=hue(u[1]);
+      d.innerHTML='<div class="crest" style="background:hsl('+h+',38%,28%)">'+u[1]+'</div><div><h4></h4><p class="where"></p><p class="focus"></p><a target="_blank" rel="noopener">Official website</a></div>';
+      d.querySelector('h4').textContent=u[0];d.querySelector('.where').textContent=u[2]+', '+u[3];d.querySelector('.focus').textContent=u[5];
+      var a=d.querySelector('a');a.href='https://'+u[6];a.setAttribute('aria-label',u[0]+' official website');
+      grid.appendChild(d);
+    });
+    more.parentNode.hidden=list.length<=shown;
+  }
+  q.addEventListener('input',function(){shown=PAGE;render()});cs.addEventListener('change',function(){shown=PAGE;render()});
+  more.addEventListener('click',function(){shown+=PAGE;render()});render();
+})();
+
+(function(){
+  var sel=$('#u-jump'),go=$('#u-go');
+  U.slice().sort(function(a,b){return a[0].localeCompare(b[0])}).forEach(function(u){var o=document.createElement('option');o.value=u[6];o.textContent=u[0]+' ('+u[3]+')';sel.appendChild(o)});
+  sel.addEventListener('change',function(){if(sel.value){go.href='https://'+sel.value}else{go.removeAttribute('href')}});
+})();
+
+/* ---------- universities by name ---------- */
+(function(){
+  var az=$('#az'),by={};
+  U.slice().sort(function(a,b){return a[0].localeCompare(b[0])}).forEach(function(u){(by[u[3]]=by[u[3]]||[]).push(u)});
+  var order=Object.keys(by).sort(function(a,b){return a==='Germany'?-1:b==='Germany'?1:a.localeCompare(b)});
+  function slug(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+  function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+  order.forEach(function(c){
+    var sec=document.createElement('section');sec.className='az-country';
+    sec.innerHTML='<h3></h3><div class="az-grid"></div>';
+    sec.querySelector('h3').innerHTML=c+' <small>'+by[c].length+(by[c].length===1?' university':' universities')+'</small>';
+    var g=sec.querySelector('.az-grid');
+    by[c].forEach(function(u){
+      var a=document.createElement('a');a.className='tile';a.href='https://'+u[6];a.target='_blank';a.rel='noopener';
+      a.innerHTML='<div class="logo-box"></div><b></b><span></span>';
+      a.querySelector('b').textContent=u[0];a.querySelector('span').textContent=u[2];
+      var box=a.querySelector('.logo-box');
+      function crest(){box.innerHTML='<div class="crest" style="background:hsl('+hue(u[1])+',38%,28%)">'+u[1]+'</div>'}
+      var im=new Image();im.alt=u[0]+' logo';im.onerror=crest;im.src='img/uni/'+slug(u[1])+'.png';box.appendChild(im);
+      g.appendChild(a);
+    });
+    az.appendChild(sec);
+  });
+})();
+
+(function(){
+  var nav=$('.nav'),btn=$('#menu-btn');
+  function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')}
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
+  $('#site-nav').addEventListener('click',function(e){if(e.target.closest('a,button'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  window.addEventListener('resize',function(){if(innerWidth>760)set(false)});
+})();
+
+(function(){
+  var SITE='',url=SITE||location.href.split('#')[0];
+  var bn=$('#site-banner');if(SITE&&location.hostname!==''&&location.hostname!==new URL(SITE).hostname)bn.hidden=false;
+  $('#c-link').textContent=url;
+  $('#c-share').href='https://wa.me/?text='+encodeURIComponent('StudySphere: free study abroad tools, universities and guides. '+url);
+})();
+
+/* ---------- pages and teasers ---------- */
+(function(){
+  $('#tz-count').textContent=U.length;
+  var pills=$('#tz-pills');
+  ['General Discussion','Bachelors','Masters','PhD Researchers','Studienkolleg','Accommodation','Family Reunion Visa'].forEach(function(n){var s=document.createElement('span');s.textContent=n;pills.appendChild(s)});
+  var PAGES={universities:['universities','university-list'],groups:['groups'],guides:['guides']};
+  var HOME=['home','tools','teasers','contact','team'];
+  function route(){
+    var h=(location.hash||'#home').slice(1),page=PAGES[h]?h:null;
+    Object.keys(PAGES).forEach(function(k){PAGES[k].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=page!==k})});
+    HOME.forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=!!page});
+    var t=document.getElementById(h);
+    if(!page&&t&&HOME.indexOf(h)>-1&&h!=='home'){t.scrollIntoView()}else{window.scrollTo(0,0)}
+  }
+  window.addEventListener('hashchange',route);route();
+})();
+
+/* ---------- groups ---------- */
+(function(){
+  var L1='https://chat.whatsapp.com/FyFbqdgbwOQ78FGM2MY0RM?s=cl&p=a&mlu=4&ilr=4';
+  var L2='https://chat.whatsapp.com/F4odY62kFnHKRNdEPKQZf1?s=cl&p=a&mlu=4&ilr=4&iam=2';
+  var L3='https://chat.whatsapp.com/IrQ8oRI90kfE5E19PqHxe8?s=cl&p=a&mlu=4&ilr=4&iam=2';
+  var L4='https://chat.whatsapp.com/Bmd0crrtBxIIRO2NbyiaTl';
+  var G=[
+    ['General Discussion','Open chat for anything about studying abroad.',L1],
+    ['Bachelors','Undergraduate admissions, Studienkolleg routes and early planning.',L2],
+    ['Masters','Master\'s applications, grade conversion, SOPs and deadlines.',L3],
+    ['PhD Researchers','Supervisors, proposals, funding and research positions.',L1],
+    ['Studienkolleg','Entrance tests, courses and the Feststellungsprüfung.',L1],
+    ['Accommodation','Dorms, shared flats, scams to avoid and first weeks.',L1],
+    ['Family Reunion Visa','Documents and experiences for joining family in Germany.',L1],
+    ['Official Channel','Announcements and updates from the StudySphere admins.',L4]
+  ];
+  var g=$('#g-grid');
+  G.forEach(function(x){
+    var d=document.createElement('div');d.className='group'+(x[0]==='Official Channel'?' official':'');
+    d.innerHTML='<span class="tool-tag" style="margin:0">WhatsApp</span><h3></h3><p></p><a class="btn primary" target="_blank" rel="noopener">Join group</a>';
+    d.querySelector('h3').textContent=x[0];d.querySelector('p').textContent=x[1];
+    var a=d.querySelector('a');a.href=x[2];a.setAttribute('aria-label','Join '+x[0]+' on WhatsApp');
+    g.appendChild(d);
+  });
+})();
+
+/* ---------- consultant ---------- */
+(function(){
+  var chat=$('#chat'),log=$('#chat-log'),form=$('#chat-form'),inp=$('#chat-in'),send=$('#chat-send'),quick=$('#quick'),launcher=$('#launcher');
+  var busy=false,greeted=false;
+  var STOP={university:1,institute:1,technology:1,universität:1,technical:1,national:1,college:1,royal:1,australian:1,massachusetts:1,friedrich:1,schiller:1,ludwig:1,maximilian:1,karlsruhe:0,goethe:0};
+  var uniKeys=[];
+  U.forEach(function(u,idx){
+    var keys=[u[1].toLowerCase()];
+    u[0].toLowerCase().replace(/[^a-zäöüß ]/g,' ').split(/\s+/).forEach(function(w){if(w.length>3&&!STOP[w])keys.push(w)});
+    keys.forEach(function(k){uniKeys.push({k:k,i:idx})});
+  });
+  function findUni(t){
+    var best=null;
+    uniKeys.forEach(function(x){
+      var re=new RegExp('(^|[^a-zäöüß])'+x.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-zäöüß])');
+      if(re.test(t)&&(x.k.length>=3)&&(!best||x.k.length>best.k.length))best=x;
+    });
+    return best?U[best.i]:null;
+  }
+  function uniReply(u){
+    var de=u[3]==='Germany';
+    if(u[0]==='Stanford University')return [
+      'Stanford is a private research university in California and one of the hardest in the world to get into. It is strongest in engineering, computer science, business and the sciences.',
+      'Applications: graduate programs apply department by department through Stanford\'s online portal, and most deadlines fall between December and January. Undergraduate applicants use a common application and should check the current test policy.',
+      'You will usually need: transcripts, recommendation letters, a statement of purpose, a CV, and TOEFL or IELTS unless you are exempt. Some departments ask for GRE scores, so check each one.',
+      'Costs are high, so funding matters. PhD students are commonly funded through fellowships and assistantships. Master\'s students should plan for tuition and living costs in the Bay Area and look for scholarships early.',
+      'Compare with Germany: tuition is far lower at most public German universities, and the TUM, KIT and RWTH engineering programs are good alternatives. Official site: stanford.edu'
+    ];
+    return [
+      u[0]+' is in '+u[2]+', '+u[3]+'. It is known for: '+u[5].toLowerCase()+'.',
+      de?'Check the program page for the admission requirements, the application portal (uni-assist or direct) and the deadline. Convert your grade with the Master\'s or Bachelor\'s calculator in Tools, then compare it with the minimum grade listed.'
+         :'Apply through the university\'s own portal. Check the program page for the deadline, required tests (IELTS, TOEFL, GRE or GMAT), tuition and scholarships, because they differ by program.',
+      de?'Fees differ by state and program. Plan for the blocked account (€11,904), health insurance and a semester contribution. Many programs taught in English still ask for IELTS or TOEFL.'
+         :'Prepare transcripts, a CV, recommendation letters and a statement of purpose written for this specific program.',
+      'Official site: '+u[6]
+    ];
+  }
+  var KB=[
+    {re:/\b(hi|hello|hey|salam|assalam|aoa|asalam)/,r:function(){return ['Assalam o Alaikum! I am Ali, the StudySphere Consultant. Ask me about German grades, ECTS, the blocked account, visa steps, accommodation, applications or any university on this page.']}},
+    {re:/bavarian|german grade|grade|gpa|cgpa|sehr gut|1\.0/,r:function(){return [
+      'Germany converts foreign grades with the Modified Bavarian Formula: German grade = 1 + 3 × (Max − Yours) ÷ (Max − Min pass).',
+      'Example: on a 4.0 scale with a pass mark of 2.0, a CGPA of 3.4 becomes 1.9, which is Gut. Lower is better in Germany, 1.0 is the top grade and 4.0 is the lowest pass.',
+      'Use the Master\'s or Bachelor\'s Grade Calculator in Tools. Some universities cut to one decimal instead of rounding, so check the program rules.']}},
+    {re:/ects|credit/,r:function(){return [
+      'ECTS measures workload. One ECTS is about 25 to 30 hours of study.',
+      'A common estimate is 1 US or HEC credit hour ≈ 2 ECTS, and 1 UK credit ≈ 0.5 ECTS. A Bachelor\'s is usually 180 to 240 ECTS and a Master\'s 120.',
+      'Try the ECTS Calculator in Tools. Remember the admitting university decides what it recognises, and some Master\'s programs ask for 180 or 210 ECTS.']}},
+    {re:/blocked|sperrkonto|expatrio|fintiba|funds|proof of fund/,r:function(){return [
+      'The blocked account (Sperrkonto) proves you can cover living costs. In 2026 the usual amount is €11,904 for 12 months, which is €992 per month.',
+      'Steps: create an account with a provider such as Expatrio, verify your identity, transfer the exact amount, download the confirmation, and attach it to your visa file. After arriving you receive €992 each month.',
+      'Your embassy can require a different amount in some cases, so confirm before you transfer. The Expatrio Setup checklist in Tools tracks every step.']}},
+    {re:/visa|embassy|appointment|document|checklist|csp/,r:function(){return [
+      'Student visa path: get your admission, fund the blocked account, arrange health insurance, collect documents, book the embassy appointment, attend it, and wait for the decision.',
+      'Typical documents: passport, application form, photos, admission letter, blocked account confirmation, insurance proof, academic documents, language certificate, CV, motivation letter and the fee receipt.',
+      'Book the appointment early because slots can be weeks away. The CSP Document Checklist in Tools lets you tick off each item.']}},
+    {re:/accommodation|housing|dorm|room|flat|wohnung|rent|wg/,r:function(){return [
+      'Start looking the moment you have admission. Apply to the local Studierendenwerk dorms, search WG-Gesucht for shared flats, and book a short stay for your first two to four weeks.',
+      'Budget roughly €300 to €700 per month depending on the city, with Munich, Frankfurt and Hamburg at the top.',
+      'Never pay a deposit before seeing a signed contract and verifying the landlord. After moving in, register your address within 14 days. You need that for your bank account and residence permit.']}},
+    {re:/sop|motivation|statement of purpose|personal statement|letter/,r:function(){return [
+      'Keep your SOP or motivation letter to one page. Open with the exact program and the problem you want to work on, then show one project or job that proves your background.',
+      'Explain why this university, naming modules or labs that fit you, and close with your plan after graduation.',
+      'Write a fresh version for every program and avoid long quotes or general praise of the country.']}},
+    {re:/apply|application|uni-assist|uniassist|deadline|admission|studienkolleg|requirement/,r:function(){return [
+      'Check each program page to see whether you apply through uni-assist or directly. Winter semester deadlines often fall between May and mid-July, and some Master\'s close earlier.',
+      'Prepare certified transcripts and certificates, a CV, a motivation letter, a language certificate and a passport copy.',
+      'If you only hold an HSSC or FSc, many universities require a Studienkolleg first (about one year, ending with the Feststellungsprüfung). Check the DAAD admission database for your exact degree.']}},
+    {re:/ielts|toefl|language|testdaf|german level|b1|b2|c1|goethe/,r:function(){return [
+      'English-taught programs usually ask for IELTS (often 6.0 to 6.5) or TOEFL. German-taught programs ask for TestDaF, DSH or a Goethe certificate, usually at B2 or C1.',
+      'Requirements differ by program, so use the number on the program page, not a general rule.']}},
+    {re:/scholarship|daad|funding|stipend|financial aid/,r:function(){return [
+      'The DAAD is the main scholarship provider for Germany, and many universities and foundations have their own awards. Deadlines are often a year before you start.',
+      'Look at your program page, the DAAD scholarship database and your university\'s international office. Keep your blocked account plan ready in case you do not win one.']}},
+    {re:/work|job|part.?time|earn/,r:function(){return [
+      'Non-EU students may generally work 140 full days or 280 half days per year. Student assistant jobs at the university are handled separately in some cases.',
+      'Do not rely on a job for your visa funds. Confirm the current rules with your local immigration office.']}},
+    {re:/insurance|health/,r:function(){return [
+      'Degree students under 30 usually join a public health insurer for roughly €120 to €130 per month. You also need insurance proof for the visa, so arrange it before your appointment.',
+      'Expatrio and other providers offer bundles, but you can also go directly to a public insurer once you are in Germany.']}},
+    {re:/tuition|fee|cost|expensive|cheap|free/,r:function(){return [
+      'Many German public universities charge no tuition, but some states and programs charge non-EU students. Baden-Württemberg charges €1,500 per semester, for example. Every student pays a semester contribution, often including a transport ticket.',
+      'Plan for the €11,904 blocked account, insurance, rent and your semester contribution.']}},
+    {re:/family|spouse|reunion|wife|husband/,r:function(){return [
+      'Family reunion rules depend on your residence status. A spouse usually needs basic German (A1) unless exempt, plus a marriage certificate, proof of income and suitable housing.',
+      'Processing takes time, so ask in the Family Reunion Visa group and check the embassy page for your exact case.']}},
+    {re:/contact|whatsapp|human|call|talk|number|email|support/,r:function(){return [
+      'You can reach the team on WhatsApp at +92 312 4658904 or by email at niroffgaming0001@gmail.com.']}}
+  ];
+  var ALIAS={uk:'United Kingdom',britain:'United Kingdom',england:'United Kingdom',usa:'United States',america:'United States',uae:'United Arab Emirates',dubai:'United Arab Emirates',korea:'South Korea',czech:'Czechia',turkiye:'Turkey',holland:'Netherlands'};
+  function findCountry(t){
+    var s=' '+t.replace(/[^a-z ]/g,' ')+' ',hit=null;
+    Array.from(new Set(U.map(function(u){return u[3]}))).forEach(function(c){if(s.indexOf(' '+c.toLowerCase()+' ')>-1&&(!hit||c.length>hit.length))hit=c});
+    if(!hit)Object.keys(ALIAS).forEach(function(k){if(s.indexOf(' '+k+' ')>-1)hit=ALIAS[k]});
+    return hit;
+  }
+  function countryReply(c){
+    var list=U.filter(function(u){return u[3]===c}),names=list.slice(0,8).map(function(u){return u[0]+' ('+u[2]+')'});
+    return ['StudySphere lists '+list.length+(list.length===1?' university':' universities')+' in '+c+', including: '+names.join(', ')+'.','Open the Universities page and choose '+c+' in the Country filter to see them all and open their official sites. Tell me the one you like and I will explain how to apply.'];
+  }
+  function reply(text){
+    var t=text.toLowerCase();
+    var u=findUni(t);if(u)return uniReply(u);
+    for(var i=0;i<KB.length;i++)if(KB[i].re.test(t))return KB[i].r();
+    var c=findCountry(t);if(c)return countryReply(c);
+    return ['I can help with German grades, ECTS, the blocked account, visa steps, accommodation, applications, SOPs, scholarships and universities in any country of Europe and Asia.','Try asking something like "How do I convert my CGPA?" or "What documents do I need for the visa?"'];
+  }
+  function add(cls,paras,wa){
+    var m=document.createElement('div');m.className='msg '+cls;
+    paras.forEach(function(p){var e=document.createElement('p');e.textContent=p;m.appendChild(e)});
+    if(wa){var a=document.createElement('a');a.href=WA;a.target='_blank';a.rel='noopener';a.textContent='Chat on WhatsApp: +92 312 4658904';m.appendChild(a)}
+    log.appendChild(m);log.scrollTop=log.scrollHeight;return m;
+  }
+  var samp=null,hist=[];
+  try{if(window.claude&&window.claude.use){window.claude.use('sample').then(function(s){samp=s},function(){})}}catch(e){}
+  var SYS='Your name is Ali. You are the StudySphere Consultant, a friendly and knowledgeable guide on a study abroad website run by a student community. When someone asks who you are, say you are Ali, the StudySphere Consultant, and do not mention which AI model, company or technology is behind you. If someone sincerely asks whether you are a human or an AI, answer honestly that you are an automated assistant for the StudySphere team. You help with universities in every country of Europe and Asia as well as Germany, the USA, Canada and Australia: programs, entry requirements, language tests, costs and scholarships, based on general knowledge, and you tell the person to confirm details on the official university website. Answer ANY question the user asks, the way a general AI assistant would, on any topic, but you are strongest on studying abroad, especially Germany (grades and the Modified Bavarian Formula, ECTS, blocked account, visa, accommodation, applications, SOPs, scholarships, universities worldwide). Facts you can rely on: in 2026 the German blocked account is 11,904 euro per year (992 per month); the human team is on WhatsApp +92 312 4658904. Reply in the same language and script the user writes in (English, Urdu or Roman Urdu). Be clear, warm and concrete. Use short paragraphs and plain text only, with no markdown symbols. If you are unsure or rules may have changed, say so and point to the official source.';
+  function aiReply(){
+    if(!samp)return Promise.reject(new Error('no ai'));
+    var prompt=SYS+'\n\nConversation so far:\n'+hist.slice(-12).join('\n')+'\n\nWrite only the Consultant\'s next reply.';
+    return samp(prompt,{cache:false}).then(function(r){
+      var t=((r&&r.text)||'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').trim();
+      if(!t)throw new Error('empty');
+      return t.split(/\n{2,}/);
+    });
+  }
+  function ask(text){
+    if(busy||!text.trim())return;
+    busy=true;inp.disabled=true;send.disabled=true;
+    add('me',[text]);hist.push('User: '+text);
+    var ty=document.createElement('div');ty.className='msg bot typing';ty.setAttribute('aria-label','Consultant is typing');ty.innerHTML='<i></i><i></i><i></i>';
+    log.appendChild(ty);log.scrollTop=log.scrollHeight;
+    var wait=new Promise(function(r){setTimeout(r,5000)});
+    var ans=aiReply().catch(function(){return reply(text)});
+    Promise.all([ans,wait]).then(function(x){ty.remove();hist.push('Consultant: '+x[0].join(' '));add('bot',x[0],true);busy=false;inp.disabled=false;send.disabled=false;inp.focus()});
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value;inp.value='';ask(v)});
+  ['German grade','Blocked account','Visa steps','Stanford','Accommodation','Applications'].forEach(function(s){
+    var b=document.createElement('button');b.type='button';b.textContent=s;
+    b.addEventListener('click',function(){ask(s==='German grade'?'How do I convert my grade to the German scale?':s==='Stanford'?'Tell me about Stanford':s==='Applications'?'How do I apply?':s)});quick.appendChild(b);
+  });
+  function open(){
+    chat.hidden=false;launcher.hidden=true;
+    if(!greeted){greeted=true;add('bot',['Assalam o Alaikum! I am Ali, the StudySphere Consultant. Ask me about any university in Europe or Asia, German grades and ECTS, the blocked account, visa steps, accommodation or applications.'],false)}
+    setTimeout(function(){inp.focus()},50);
+  }
+  function close(){chat.hidden=true;launcher.hidden=false}
+  document.querySelectorAll('[data-open-chat]').forEach(function(b){b.addEventListener('click',open)});
+  $('#chat-close').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!chat.hidden)close()});
+})();
+})();
+</script>
+</body>
+</html>
